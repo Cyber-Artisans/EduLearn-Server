@@ -1,6 +1,10 @@
 import { createApp } from './app'
 import { connectDB, disconnectDB } from './config/db'
 import { env } from './config/env'
+<<<<<<< HEAD
+=======
+import { isVideoConfigured } from './services/cloudinary'
+>>>>>>> origin/Branch-Rafew
 
 async function main() {
   await connectDB()
@@ -8,6 +12,14 @@ async function main() {
   const app = createApp()
   const server = app.listen(env.PORT, () => {
     console.log(`EduLearn API running on http://localhost:${env.PORT}/api`)
+<<<<<<< HEAD
+=======
+    console.log(
+      isVideoConfigured()
+        ? 'Video uploads: enabled (Cloudinary)'
+        : 'Video uploads: OFF (add CLOUDINARY_* settings to .env to enable)',
+    )
+>>>>>>> origin/Branch-Rafew
   })
 
   const shutdown = (signal: string) => {

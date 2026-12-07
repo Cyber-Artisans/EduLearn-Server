@@ -12,3 +12,18 @@ export const authLimiter = rateLimit({
     message: 'Too many attempts. Please try again in a few minutes.',
   },
 })
+<<<<<<< HEAD
+=======
+
+/** Limits the public certificate check, so codes can't be brute-forced. */
+export const verifyLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: env.NODE_ENV === 'production' ? 60 : 500,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many checks. Please try again in a few minutes.',
+  },
+})
+>>>>>>> origin/Branch-Rafew

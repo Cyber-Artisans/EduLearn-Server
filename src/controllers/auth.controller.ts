@@ -3,6 +3,10 @@ import type { RequestHandler } from 'express'
 import { User, defaultAvatar, toPublicUser } from '../models/User'
 import { currentUser } from '../middleware/auth'
 import { ApiError } from '../utils/ApiError'
+<<<<<<< HEAD
+=======
+import { ensureInstructorProfile } from '../services/instructorProfile'
+>>>>>>> origin/Branch-Rafew
 import { signToken } from '../utils/jwt'
 import {
   changePasswordSchema,
@@ -27,6 +31,12 @@ export const register: RequestHandler = async (req, res) => {
     avatar: defaultAvatar(input.email),
   })
 
+<<<<<<< HEAD
+=======
+  // Instructors get a public profile (and an instructorId) right away.
+  if (user.role === 'instructor') await ensureInstructorProfile(user)
+
+>>>>>>> origin/Branch-Rafew
   res.status(201).json({
     success: true,
     data: { user: toPublicUser(user), token: signToken(user.id) },
@@ -44,14 +54,26 @@ export const login: RequestHandler = async (req, res) => {
     throw new ApiError(401, 'Invalid email or password.')
   }
 
+<<<<<<< HEAD
+=======
+  if (user.role === 'instructor') await ensureInstructorProfile(user)
+
+>>>>>>> origin/Branch-Rafew
   res.json({
     success: true,
     data: { user: toPublicUser(user), token: signToken(user.id) },
   })
 }
 
+<<<<<<< HEAD
 export const me: RequestHandler = (req, res) => {
   res.json({ success: true, data: { user: toPublicUser(currentUser(req)) } })
+=======
+export const me: RequestHandler = async (req, res) => {
+  const user = currentUser(req)
+  if (user.role === 'instructor') await ensureInstructorProfile(user)
+  res.json({ success: true, data: { user: toPublicUser(user) } })
+>>>>>>> origin/Branch-Rafew
 }
 
 export const changePassword: RequestHandler = async (req, res) => {

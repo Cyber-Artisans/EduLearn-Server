@@ -25,6 +25,26 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
   next()
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * For public pages that show more to logged-in users (e.g. a course's lessons).
+ * A missing, invalid or expired token simply means "guest" - it never fails the request.
+ */
+export const optionalAuthenticate: RequestHandler = async (req, _res, next) => {
+  const header = req.headers.authorization
+  if (header?.startsWith('Bearer ')) {
+    try {
+      const user = await User.findById(verifyToken(header.slice(7).trim()))
+      if (user) req.user = user
+    } catch {
+      // treat as a guest
+    }
+  }
+  next()
+}
+
+>>>>>>> origin/Branch-Rafew
 /** Use after `authenticate`: allows only the listed roles. */
 export function requireRole(...roles: Role[]): RequestHandler {
   return (req, _res, next) => {

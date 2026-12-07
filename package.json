@@ -1,6 +1,10 @@
 {
   "name": "edulearn-server",
+<<<<<<< HEAD
   "version": "0.2.0",
+=======
+  "version": "0.6.0",
+>>>>>>> origin/Branch-Rafew
   "private": true,
   "description": "Backend API for the EduLearn LMS",
   "main": "dist/server.js",
@@ -9,10 +13,20 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
+<<<<<<< HEAD
     "seed:users": "tsx src/seed/users.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
+=======
+    "seed:users": "tsx src/seed/users.ts",
+    "seed:content": "tsx src/seed/content.ts",
+    "seed": "tsx src/seed/users.ts && tsx src/seed/content.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.5.0",
+>>>>>>> origin/Branch-Rafew
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",

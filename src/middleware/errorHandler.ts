@@ -21,8 +21,15 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     details = err.details
   } else if (err instanceof ZodError) {
     status = 400
+<<<<<<< HEAD
     message = 'Validation failed.'
     details = err.flatten().fieldErrors
+=======
+    const { fieldErrors, formErrors } = err.flatten()
+    // formErrors are problems with the request as a whole, not one named field.
+    message = formErrors[0] ? `Invalid request: ${formErrors[0]}` : 'Validation failed.'
+    details = fieldErrors
+>>>>>>> origin/Branch-Rafew
   } else if (err instanceof mongoose.Error.ValidationError) {
     status = 400
     message = 'Validation failed.'

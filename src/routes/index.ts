@@ -1,6 +1,15 @@
 import { Router } from 'express'
 import mongoose from 'mongoose'
 import { authRouter } from './auth.routes'
+<<<<<<< HEAD
+=======
+import { categoryRouter } from './category.routes'
+import { certificateRouter } from './certificate.routes'
+import { courseRouter } from './course.routes'
+import { enrollmentRouter } from './enrollment.routes'
+import { instructorRouter } from './instructor.routes'
+import { quizRouter } from './quiz.routes'
+>>>>>>> origin/Branch-Rafew
 import { usersRouter } from './users.routes'
 
 export const apiRouter = Router()
@@ -17,5 +26,15 @@ apiRouter.get('/health', (_req, res) => {
 
 apiRouter.use('/auth', authRouter)
 apiRouter.use('/users', usersRouter)
+<<<<<<< HEAD
 
 // Next: apiRouter.use('/courses', courseRouter)
+=======
+apiRouter.use('/categories', categoryRouter)
+apiRouter.use('/instructors', instructorRouter)
+apiRouter.use('/courses', courseRouter)
+apiRouter.use('/enrollments', enrollmentRouter)
+apiRouter.use('/quizzes', quizRouter)
+apiRouter.use('/certificates', certificateRouter)
+
+>>>>>>> origin/Branch-Rafew
