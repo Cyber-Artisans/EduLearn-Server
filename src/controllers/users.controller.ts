@@ -2,9 +2,13 @@ import type { RequestHandler } from 'express'
 import { currentUser } from '../middleware/auth'
 import { defaultAvatar, toPublicUser } from '../models/User'
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { syncInstructorProfile } from '../services/instructorProfile'
 >>>>>>> origin/Branch-Rafew
+=======
+import { syncInstructorProfile } from '../services/instructorProfile'
+>>>>>>> origin/Branch-Irfan
 import { updateProfileSchema } from '../validators/auth.validators'
 
 export const updateMe: RequestHandler = async (req, res) => {
@@ -18,8 +22,12 @@ export const updateMe: RequestHandler = async (req, res) => {
 
   await user.save()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   await syncInstructorProfile(user)
 >>>>>>> origin/Branch-Rafew
+=======
+  await syncInstructorProfile(user)
+>>>>>>> origin/Branch-Irfan
   res.json({ success: true, data: { user: toPublicUser(user) } })
 }

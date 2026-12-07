@@ -18,14 +18,20 @@ export function createApp() {
   app.use(cors({ origin: allowedOrigins, credentials: true }))
   app.use(express.json({ limit: '1mb' }))
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/Branch-Irfan
   // Express 5 leaves req.body undefined when no JSON body was sent; use an empty object
   // so validation reports exactly which fields are missing.
   app.use((req, _res, next) => {
     req.body ??= {}
     next()
   })
+<<<<<<< HEAD
 >>>>>>> origin/Branch-Rafew
+=======
+>>>>>>> origin/Branch-Irfan
 
   if (env.NODE_ENV !== 'test') {
     app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'))

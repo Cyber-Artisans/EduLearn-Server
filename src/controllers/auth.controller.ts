@@ -4,9 +4,13 @@ import { User, defaultAvatar, toPublicUser } from '../models/User'
 import { currentUser } from '../middleware/auth'
 import { ApiError } from '../utils/ApiError'
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { ensureInstructorProfile } from '../services/instructorProfile'
 >>>>>>> origin/Branch-Rafew
+=======
+import { ensureInstructorProfile } from '../services/instructorProfile'
+>>>>>>> origin/Branch-Irfan
 import { signToken } from '../utils/jwt'
 import {
   changePasswordSchema,
@@ -32,11 +36,17 @@ export const register: RequestHandler = async (req, res) => {
   })
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   // Instructors get a public profile (and an instructorId) right away.
   if (user.role === 'instructor') await ensureInstructorProfile(user)
 
 >>>>>>> origin/Branch-Rafew
+=======
+  // Instructors get a public profile (and an instructorId) right away.
+  if (user.role === 'instructor') await ensureInstructorProfile(user)
+
+>>>>>>> origin/Branch-Irfan
   res.status(201).json({
     success: true,
     data: { user: toPublicUser(user), token: signToken(user.id) },
@@ -55,10 +65,15 @@ export const login: RequestHandler = async (req, res) => {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   if (user.role === 'instructor') await ensureInstructorProfile(user)
 
 >>>>>>> origin/Branch-Rafew
+=======
+  if (user.role === 'instructor') await ensureInstructorProfile(user)
+
+>>>>>>> origin/Branch-Irfan
   res.json({
     success: true,
     data: { user: toPublicUser(user), token: signToken(user.id) },
@@ -66,14 +81,20 @@ export const login: RequestHandler = async (req, res) => {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 export const me: RequestHandler = (req, res) => {
   res.json({ success: true, data: { user: toPublicUser(currentUser(req)) } })
 =======
+=======
+>>>>>>> origin/Branch-Irfan
 export const me: RequestHandler = async (req, res) => {
   const user = currentUser(req)
   if (user.role === 'instructor') await ensureInstructorProfile(user)
   res.json({ success: true, data: { user: toPublicUser(user) } })
+<<<<<<< HEAD
 >>>>>>> origin/Branch-Rafew
+=======
+>>>>>>> origin/Branch-Irfan
 }
 
 export const changePassword: RequestHandler = async (req, res) => {
