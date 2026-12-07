@@ -1,0 +1,88 @@
+[
+  {
+    "id": "i-001",
+    "name": "Sarah Chen",
+    "avatar": "https://i.pravatar.cc/200?img=47",
+    "headline": "Senior Frontend Engineer · ex-Meta",
+    "bio": "Sarah has led frontend architecture at Meta and Shopify. She specializes in React, TypeScript, and design systems, and has taught over 40,000 students worldwide.",
+    "courseCount": 6,
+    "studentCount": 42108,
+    "rating": 4.9,
+    "socials": [
+      {
+        "label": "X",
+        "url": "https://x.com"
+      }
+    ]
+  },
+  {
+    "id": "i-002",
+    "name": "David Okafor",
+    "avatar": "https://i.pravatar.cc/200?img=12",
+    "headline": "Data Scientist · ex-Spotify",
+    "bio": "David builds ML pipelines for streaming platforms. He teaches Python, pandas, and applied statistics with a heavy focus on real datasets.",
+    "courseCount": 4,
+    "studentCount": 28410,
+    "rating": 4.8
+  },
+  {
+    "id": "i-003",
+    "name": "Maya Patel",
+    "avatar": "https://i.pravatar.cc/200?img=32",
+    "headline": "Staff Engineer · Full-Stack",
+    "bio": "Maya has shipped production apps for fintech and SaaS. She teaches Next.js, Node.js, and API design — always with real, deployable code.",
+    "courseCount": 5,
+    "studentCount": 31942,
+    "rating": 4.8
+  },
+  {
+    "id": "i-004",
+    "name": "Liam Novak",
+    "avatar": "https://i.pravatar.cc/200?img=15",
+    "headline": "Product Designer · Design Systems",
+    "bio": "Liam has built design systems used by millions. He teaches Figma, tokens, and how to collaborate with engineering teams.",
+    "courseCount": 3,
+    "studentCount": 24254,
+    "rating": 4.7
+  },
+  {
+    "id": "i-005",
+    "name": "Dr. Aisha Rahman",
+    "avatar": "https://i.pravatar.cc/200?img=45",
+    "headline": "ML Researcher & Educator",
+    "bio": "Aisha holds a PhD in machine learning and has published at NeurIPS and ICML. Her courses focus on rigor without the academic fog.",
+    "courseCount": 4,
+    "studentCount": 11941,
+    "rating": 4.9
+  },
+  {
+    "id": "i-006",
+    "name": "Marcus Feld",
+    "avatar": "https://i.pravatar.cc/200?img=68",
+    "headline": "Security Engineer · OSCP",
+    "bio": "Marcus works in offensive security and incident response. He teaches ethical hacking with a defense-first mindset.",
+    "courseCount": 2,
+    "studentCount": 6112,
+    "rating": 4.6
+  },
+  {
+    "id": "i-007",
+    "name": "Nina Alvarez",
+    "avatar": "https://i.pravatar.cc/200?img=23",
+    "headline": "Mobile Engineer · Flutter & Swift",
+    "bio": "Nina has shipped apps with millions of downloads. She teaches Flutter, Dart, and native iOS patterns.",
+    "courseCount": 3,
+    "studentCount": 14320,
+    "rating": 4.8
+  },
+  {
+    "id": "i-008",
+    "name": "Thomas Wright",
+    "avatar": "https://i.pravatar.cc/200?img=60",
+    "headline": "Business Analytics Lead",
+    "bio": "Thomas helps companies turn data into decisions. He teaches analytics with Excel, SQL, and modern BI tools.",
+    "courseCount": 3,
+    "studentCount": 8321,
+    "rating": 4.5
+  }
+]
