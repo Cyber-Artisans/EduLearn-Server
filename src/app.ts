@@ -9,6 +9,9 @@ import { apiRouter } from './routes'
 export function createApp() {
   const app = express()
 
+  // Behind a hosting proxy (Render, Railway, Vercel...) so rate limiting sees real client IPs.
+  if (env.NODE_ENV === 'production') app.set('trust proxy', 1)
+
   const allowedOrigins = env.CLIENT_URL.split(',').map((o) => o.trim())
 
   app.use(helmet())

@@ -1,5 +1,7 @@
 import { Router } from 'express'
 import mongoose from 'mongoose'
+import { authRouter } from './auth.routes'
+import { usersRouter } from './users.routes'
 
 export const apiRouter = Router()
 
@@ -13,6 +15,7 @@ apiRouter.get('/health', (_req, res) => {
   })
 })
 
-// Feature routers get mounted here as they are built, e.g.:
-// apiRouter.use('/auth', authRouter)
-// apiRouter.use('/courses', courseRouter)
+apiRouter.use('/auth', authRouter)
+apiRouter.use('/users', usersRouter)
+
+// Next: apiRouter.use('/courses', courseRouter)
