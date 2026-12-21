@@ -1,0 +1,1562 @@
+{
+  "react-typescript-masterclass": [
+    {
+      "title": "React & TypeScript Foundations",
+      "lessons": [
+        {
+          "title": "What React is and how components work",
+          "videoId": "s2skans2dP4",
+          "videoTitle": "React JS Explained In 10 Minutes",
+          "channel": "Dennis Ivy",
+          "durationMinutes": 10.0,
+          "isPreview": true,
+          "description": "What React is and how components work. Watch “React JS Explained In 10 Minutes” by Dennis Ivy (third-party YouTube embed)."
+        },
+        {
+          "title": "Setting up a React + TypeScript project with Vite",
+          "videoId": "RbZyQWOEmD0",
+          "videoTitle": "How To Setup Your First React + TypeScript Project With Vite",
+          "channel": "dcode",
+          "durationMinutes": 5.8,
+          "isPreview": true,
+          "description": "Setting up a React + TypeScript project with Vite. Watch “How To Setup Your First React + TypeScript Project With Vite” by dcode (third-party YouTube embed)."
+        },
+        {
+          "title": "Components and props in TypeScript",
+          "videoId": "KpA6oEaCHtk",
+          "videoTitle": "React TypeScript Tutorial - 3 - Typing Props",
+          "channel": "Codevolution",
+          "durationMinutes": 5.8,
+          "isPreview": false,
+          "description": "Components and props in TypeScript. Watch “React TypeScript Tutorial - 3 - Typing Props” by Codevolution (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Hooks and Typed State",
+      "lessons": [
+        {
+          "title": "Typing props, state, and events",
+          "videoId": "2NKNjeB0WVs",
+          "videoTitle": "React TypeScript Tutorial - 9 - useState Hook",
+          "channel": "Codevolution",
+          "durationMinutes": 4.6,
+          "isPreview": false,
+          "description": "Typing props, state, and events. Watch “React TypeScript Tutorial - 9 - useState Hook” by Codevolution (third-party YouTube embed)."
+        },
+        {
+          "title": "useState and useEffect in depth",
+          "videoId": "O6P86uwfdR0",
+          "videoTitle": "Learn useState In 15 Minutes - React Hooks Explained",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 15.8,
+          "isPreview": false,
+          "description": "useState and useEffect in depth. Watch “Learn useState In 15 Minutes - React Hooks Explained” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Forms and controlled inputs",
+          "videoId": "IkMND33x0qQ",
+          "videoTitle": "Full React Tutorial #27 - Controlled Inputs (forms)",
+          "channel": "Net Ninja",
+          "durationMinutes": 9.4,
+          "isPreview": false,
+          "description": "Forms and controlled inputs. Watch “Full React Tutorial #27 - Controlled Inputs (forms)” by Net Ninja (third-party YouTube embed)."
+        },
+        {
+          "title": "Fetching data with hooks",
+          "videoId": "bYFYF2GnMy8",
+          "videoTitle": "React Hooks Tutorial - 12 - Fetching data with useEffect Part 1",
+          "channel": "Codevolution",
+          "durationMinutes": 5.6,
+          "isPreview": false,
+          "description": "Fetching data with hooks. Watch “React Hooks Tutorial - 12 - Fetching data with useEffect Part 1” by Codevolution (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Advanced React Patterns",
+      "lessons": [
+        {
+          "title": "Building custom hooks",
+          "videoId": "Jl4q2cccwf0",
+          "videoTitle": "Full React Tutorial #20 - Making a Custom Hook",
+          "channel": "Net Ninja",
+          "durationMinutes": 8.8,
+          "isPreview": false,
+          "description": "Building custom hooks. Watch “Full React Tutorial #20 - Making a Custom Hook” by Net Ninja (third-party YouTube embed)."
+        },
+        {
+          "title": "Context API for shared state",
+          "videoId": "5LrDIWkK_Bc",
+          "videoTitle": "Learn useContext In 13 Minutes",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 13.1,
+          "isPreview": false,
+          "description": "Context API for shared state. Watch “Learn useContext In 13 Minutes” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Performance: memo, useMemo, and useCallback",
+          "videoId": "_AyFP5s69N4",
+          "videoTitle": "Learn useCallback In 8 Minutes",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 7.8,
+          "isPreview": false,
+          "description": "Performance: memo, useMemo, and useCallback. Watch “Learn useCallback In 8 Minutes” by Web Dev Simplified (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Ship It",
+      "lessons": [
+        {
+          "title": "Routing with React Router",
+          "videoId": "oTIJunBa6MA",
+          "videoTitle": "React Router - Complete Tutorial",
+          "channel": "Cosden Solutions",
+          "durationMinutes": 23.9,
+          "isPreview": false,
+          "description": "Routing with React Router. Watch “React Router - Complete Tutorial” by Cosden Solutions (third-party YouTube embed)."
+        },
+        {
+          "title": "Deploying and next steps",
+          "videoId": "hAuyNf0Uk-w",
+          "videoTitle": "How To Deploy A React App To Vercel (Simple)",
+          "channel": "PedroTech",
+          "durationMinutes": 6.8,
+          "isPreview": false,
+          "description": "Deploying and next steps. Watch “How To Deploy A React App To Vercel (Simple)” by PedroTech (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "python-data-science-bootcamp": [
+    {
+      "title": "Python Foundations",
+      "lessons": [
+        {
+          "title": "Python for data science: the big picture",
+          "videoId": "RBSUwFGa6Fk",
+          "videoTitle": "What is Data Science?",
+          "channel": "IBM Technology",
+          "durationMinutes": 7.8,
+          "isPreview": true,
+          "description": "Python for data science: the big picture. Watch “What is Data Science?” by IBM Technology (third-party YouTube embed)."
+        },
+        {
+          "title": "Jupyter notebooks and your first analysis",
+          "videoId": "HW29067qVWk",
+          "videoTitle": "Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough",
+          "channel": "Corey Schafer",
+          "durationMinutes": 30.4,
+          "isPreview": true,
+          "description": "Jupyter notebooks and your first analysis. Watch “Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough” by Corey Schafer (third-party YouTube embed)."
+        },
+        {
+          "title": "Variables, lists, and dictionaries",
+          "videoId": "cQT33yu9pY8",
+          "videoTitle": "Python Variables - Python Tutorial for Beginners with Examples | Mosh",
+          "channel": "Programming with Mosh",
+          "durationMinutes": 6.6,
+          "isPreview": false,
+          "description": "Variables, lists, and dictionaries. Watch “Python Variables - Python Tutorial for Beginners with Examples | Mosh” by Programming with Mosh (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Working With Data",
+      "lessons": [
+        {
+          "title": "NumPy arrays essentials",
+          "videoId": "uRsE5WGiKWo",
+          "videoTitle": "NumPy for Beginners in 15 minutes | Python Crash Course",
+          "channel": "Nicholas Renotte",
+          "durationMinutes": 17.4,
+          "isPreview": false,
+          "description": "NumPy arrays essentials. Watch “NumPy for Beginners in 15 minutes | Python Crash Course” by Nicholas Renotte (third-party YouTube embed)."
+        },
+        {
+          "title": "Pandas DataFrames from scratch",
+          "videoId": "EXIgjIBu4EU",
+          "videoTitle": "Learn Pandas in 30 Minutes - Python Pandas Tutorial",
+          "channel": "Tech With Tim",
+          "durationMinutes": 30.6,
+          "isPreview": false,
+          "description": "Pandas DataFrames from scratch. Watch “Learn Pandas in 30 Minutes - Python Pandas Tutorial” by Tech With Tim (third-party YouTube embed)."
+        },
+        {
+          "title": "Cleaning messy data with pandas",
+          "videoId": "Ck0QgwiCEIs",
+          "videoTitle": "Data cleaning in Pandas is easy! 🧹",
+          "channel": "Bro Code",
+          "durationMinutes": 9.0,
+          "isPreview": false,
+          "description": "Cleaning messy data with pandas. Watch “Data cleaning in Pandas is easy! 🧹” by Bro Code (third-party YouTube embed)."
+        },
+        {
+          "title": "Visualizing data with Matplotlib",
+          "videoId": "qErBw-R2Ybk",
+          "videoTitle": "Python - Matplotlib Tutorial for Beginners",
+          "channel": "Academind",
+          "durationMinutes": 27.4,
+          "isPreview": false,
+          "description": "Visualizing data with Matplotlib. Watch “Python - Matplotlib Tutorial for Beginners” by Academind (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Analysis in Practice",
+      "lessons": [
+        {
+          "title": "Exploratory data analysis workflow",
+          "videoId": "Liv6eeb1VfE",
+          "videoTitle": "Exploratory Data Analysis in Pandas | Python Pandas Tutorials",
+          "channel": "Alex The Analyst",
+          "durationMinutes": 32.2,
+          "isPreview": false,
+          "description": "Exploratory data analysis workflow. Watch “Exploratory Data Analysis in Pandas | Python Pandas Tutorials” by Alex The Analyst (third-party YouTube embed)."
+        },
+        {
+          "title": "Statistics every data scientist needs",
+          "videoId": "vemZtEM63GY",
+          "videoTitle": "p-values: What they are and how to interpret them",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 11.3,
+          "isPreview": false,
+          "description": "Statistics every data scientist needs. Watch “p-values: What they are and how to interpret them” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Your first machine learning model",
+          "videoId": "CaRcRk2c8bM",
+          "videoTitle": "Scikit-Learn for Beginners: Build Your First Machine Learning Model",
+          "channel": "Udacity",
+          "durationMinutes": 10.9,
+          "isPreview": false,
+          "description": "Your first machine learning model. Watch “Scikit-Learn for Beginners: Build Your First Machine Learning Model” by Udacity (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Portfolio & Next Steps",
+      "lessons": [
+        {
+          "title": "Building a data portfolio project",
+          "videoId": "1aXk2RViq3c",
+          "videoTitle": "How to Make A Data Science Portfolio Website with Github Pages",
+          "channel": "Ken Jee",
+          "durationMinutes": 13.8,
+          "isPreview": false,
+          "description": "Building a data portfolio project. Watch “How to Make A Data Science Portfolio Website with Github Pages” by Ken Jee (third-party YouTube embed)."
+        },
+        {
+          "title": "Where to go next in data science",
+          "videoId": "9R3X0JoCLyU",
+          "videoTitle": "The Complete Data Science Roadmap",
+          "channel": "Programming with Mosh",
+          "durationMinutes": 6.2,
+          "isPreview": false,
+          "description": "Where to go next in data science. Watch “The Complete Data Science Roadmap” by Programming with Mosh (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "fullstack-nextjs": [
+    {
+      "title": "Next.js Foundations",
+      "lessons": [
+        {
+          "title": "Next.js and the App Router explained",
+          "videoId": "gSSsZReIFRk",
+          "videoTitle": "Next.js App Router: Routing, Data Fetching, Caching",
+          "channel": "Vercel",
+          "durationMinutes": 14.5,
+          "isPreview": true,
+          "description": "Next.js and the App Router explained. Watch “Next.js App Router: Routing, Data Fetching, Caching” by Vercel (third-party YouTube embed)."
+        },
+        {
+          "title": "Routing, layouts, and nested pages",
+          "videoId": "9602Yzvd7ik",
+          "videoTitle": "Next.js 15 Tutorial - 5 - Routing",
+          "channel": "Codevolution",
+          "durationMinutes": 5.8,
+          "isPreview": true,
+          "description": "Routing, layouts, and nested pages. Watch “Next.js 15 Tutorial - 5 - Routing” by Codevolution (third-party YouTube embed)."
+        },
+        {
+          "title": "Server Components vs Client Components",
+          "videoId": "dMCSiA5gzkU",
+          "videoTitle": "Next.js 15 Tutorial - 52 - Server and Client Components",
+          "channel": "Codevolution",
+          "durationMinutes": 6.3,
+          "isPreview": false,
+          "description": "Server Components vs Client Components. Watch “Next.js 15 Tutorial - 52 - Server and Client Components” by Codevolution (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Full-Stack Data",
+      "lessons": [
+        {
+          "title": "Data fetching in Next.js",
+          "videoId": "WKfPctdIDek",
+          "videoTitle": "Next.js 15 Tutorial - 68 - Fetching Data in Server Components",
+          "channel": "Codevolution",
+          "durationMinutes": 4.3,
+          "isPreview": false,
+          "description": "Data fetching in Next.js. Watch “Next.js 15 Tutorial - 68 - Fetching Data in Server Components” by Codevolution (third-party YouTube embed)."
+        },
+        {
+          "title": "Route handlers: building APIs in Next.js",
+          "videoId": "27Uj6BeIDV0",
+          "videoTitle": "Next.js 15 Tutorial - 35 - Route Handlers",
+          "channel": "Codevolution",
+          "durationMinutes": 5.8,
+          "isPreview": false,
+          "description": "Route handlers: building APIs in Next.js. Watch “Next.js 15 Tutorial - 35 - Route Handlers” by Codevolution (third-party YouTube embed)."
+        },
+        {
+          "title": "PostgreSQL with Prisma",
+          "videoId": "O1S0ax7GlL8",
+          "videoTitle": "Prisma ORM + Prisma Postgres: 5-Minutes Quickstart",
+          "channel": "Prisma",
+          "durationMinutes": 8.3,
+          "isPreview": false,
+          "description": "PostgreSQL with Prisma. Watch “Prisma ORM + Prisma Postgres: 5-Minutes Quickstart” by Prisma (third-party YouTube embed)."
+        },
+        {
+          "title": "Authentication in Next.js",
+          "videoId": "DJvM2lSPn6w",
+          "videoTitle": "Next.js App Router Authentication (Sessions, Cookies, JWTs)",
+          "channel": "leerob",
+          "durationMinutes": 11.5,
+          "isPreview": false,
+          "description": "Authentication in Next.js. Watch “Next.js App Router Authentication (Sessions, Cookies, JWTs)” by leerob (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Production Patterns",
+      "lessons": [
+        {
+          "title": "Server Actions and mutations",
+          "videoId": "O94ESaJtHtM",
+          "videoTitle": "Next.js Server Actions...  5 awesome things you can do",
+          "channel": "Beyond Fireship",
+          "durationMinutes": 7.8,
+          "isPreview": false,
+          "description": "Server Actions and mutations. Watch “Next.js Server Actions...  5 awesome things you can do” by Beyond Fireship (third-party YouTube embed)."
+        },
+        {
+          "title": "Caching and revalidation",
+          "videoId": "nHnw3pusFXw",
+          "videoTitle": "Next.js Finally Fixed Caching",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 24.0,
+          "isPreview": false,
+          "description": "Caching and revalidation. Watch “Next.js Finally Fixed Caching” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Deploying Next.js to production",
+          "videoId": "AiiGjB2AxqA",
+          "videoTitle": "Deploying Next.js to Vercel",
+          "channel": "Vercel",
+          "durationMinutes": 6.4,
+          "isPreview": false,
+          "description": "Deploying Next.js to production. Watch “Deploying Next.js to Vercel” by Vercel (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Production & Next Steps",
+      "lessons": [
+        {
+          "title": "Performance and image optimization",
+          "videoId": "IU_qq_c_lKA",
+          "videoTitle": "Using Images in Next.js (next/image examples)",
+          "channel": "leerob",
+          "durationMinutes": 9.2,
+          "isPreview": false,
+          "description": "Performance and image optimization. Watch “Using Images in Next.js (next/image examples)” by leerob (third-party YouTube embed)."
+        },
+        {
+          "title": "Full-stack architecture and next steps",
+          "videoId": "WaFBiDgqctY",
+          "videoTitle": "Next JS Project Structure: Patterns and Techniques for Success",
+          "channel": "Code Ryan",
+          "durationMinutes": 11.4,
+          "isPreview": false,
+          "description": "Full-stack architecture and next steps. Watch “Next JS Project Structure: Patterns and Techniques for Success” by Code Ryan (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "ui-ux-figma": [
+    {
+      "title": "UX & Figma Foundations",
+      "lessons": [
+        {
+          "title": "What UI/UX design actually is",
+          "videoId": "ODpB9-MCa5s",
+          "videoTitle": "UI/UX Explained In 8 Minutes | UI/UX Design For Beginners | UI/UX Design Basics | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 8.3,
+          "isPreview": true,
+          "description": "What UI/UX design actually is. Watch “UI/UX Explained In 8 Minutes | UI/UX Design For Beginners | UI/UX Design Basics | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Figma interface tour for beginners",
+          "videoId": "jQ1sfKIl50E",
+          "videoTitle": "Figma Tutorial for Beginners (13-min crash course!)",
+          "channel": "Flux Academy",
+          "durationMinutes": 13.4,
+          "isPreview": true,
+          "description": "Figma interface tour for beginners. Watch “Figma Tutorial for Beginners (13-min crash course!)” by Flux Academy (third-party YouTube embed)."
+        },
+        {
+          "title": "Frames, shapes, and auto layout basics",
+          "videoId": "nYuXDp-lnLM",
+          "videoTitle": "Auto Layout in Figma for Beginners (2026) | Full Tutorial",
+          "channel": "TheFigmaGirl",
+          "durationMinutes": 10.1,
+          "isPreview": false,
+          "description": "Frames, shapes, and auto layout basics. Watch “Auto Layout in Figma for Beginners (2026) | Full Tutorial” by TheFigmaGirl (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Designing Interfaces",
+      "lessons": [
+        {
+          "title": "Components and reusable elements",
+          "videoId": "aGvWDDPsjUM",
+          "videoTitle": "Figma components and variants for beginners",
+          "channel": "Flux Academy",
+          "durationMinutes": 12.1,
+          "isPreview": false,
+          "description": "Components and reusable elements. Watch “Figma components and variants for beginners” by Flux Academy (third-party YouTube embed)."
+        },
+        {
+          "title": "Color, typography, and styles",
+          "videoId": "gtQ_A3imzsg",
+          "videoTitle": "Figma Tutorial: Creating Styles",
+          "channel": "Figma",
+          "durationMinutes": 6.0,
+          "isPreview": false,
+          "description": "Color, typography, and styles. Watch “Figma Tutorial: Creating Styles” by Figma (third-party YouTube embed)."
+        },
+        {
+          "title": "Wireframing a mobile app",
+          "videoId": "CWpiKEbRsz4",
+          "videoTitle": "Wireframing in Figma - Mobile App Design",
+          "channel": "Ahmet Efeoglu",
+          "durationMinutes": 17.9,
+          "isPreview": false,
+          "description": "Wireframing a mobile app. Watch “Wireframing in Figma - Mobile App Design” by Ahmet Efeoglu (third-party YouTube embed)."
+        },
+        {
+          "title": "Prototyping interactions",
+          "videoId": "ReNbXhaL3Xk",
+          "videoTitle": "Figma tutorial: Interactive components",
+          "channel": "Figma",
+          "durationMinutes": 8.8,
+          "isPreview": false,
+          "description": "Prototyping interactions. Watch “Figma tutorial: Interactive components” by Figma (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Design Process",
+      "lessons": [
+        {
+          "title": "Usability testing basics",
+          "videoId": "u261LfnxGF0",
+          "videoTitle": "What is Usability Testing? Test Types, Examples & Tools | UXArmy",
+          "channel": "UXArmy",
+          "durationMinutes": 8.5,
+          "isPreview": false,
+          "description": "Usability testing basics. Watch “What is Usability Testing? Test Types, Examples & Tools | UXArmy” by UXArmy (third-party YouTube embed)."
+        },
+        {
+          "title": "Accessibility in interface design",
+          "videoId": "ATHQ3lRJ2zg",
+          "videoTitle": "UX Design Accessibility Made Easy",
+          "channel": "Erick Su",
+          "durationMinutes": 5.4,
+          "isPreview": false,
+          "description": "Accessibility in interface design. Watch “UX Design Accessibility Made Easy” by Erick Su (third-party YouTube embed)."
+        },
+        {
+          "title": "Developer handoff with Dev Mode",
+          "videoId": "xCJsRuH7v9w",
+          "videoTitle": "Figma tutorial: Collaboration and handoff in Dev Mode",
+          "channel": "Figma",
+          "durationMinutes": 6.5,
+          "isPreview": false,
+          "description": "Developer handoff with Dev Mode. Watch “Figma tutorial: Collaboration and handoff in Dev Mode” by Figma (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Portfolio & Career Path",
+      "lessons": [
+        {
+          "title": "Building a UX portfolio",
+          "videoId": "9w33L1idzh4",
+          "videoTitle": "How To Create UI/UX Design Portfolio In 2026 | UI/UX Design Portfolio Tutorial | UI/UX | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 13.2,
+          "isPreview": false,
+          "description": "Building a UX portfolio. Watch “How To Create UI/UX Design Portfolio In 2026 | UI/UX Design Portfolio Tutorial | UI/UX | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Your path into product design",
+          "videoId": "9bKzDy3j82I",
+          "videoTitle": "How I'd learn UX Design (if I could start over)",
+          "channel": "Lily Cameron",
+          "durationMinutes": 11.5,
+          "isPreview": false,
+          "description": "Your path into product design. Watch “How I'd learn UX Design (if I could start over)” by Lily Cameron (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "machine-learning-python": [
+    {
+      "title": "Machine Learning Foundations",
+      "lessons": [
+        {
+          "title": "Machine learning explained",
+          "videoId": "Gv9_4yMHFhI",
+          "videoTitle": "A Gentle Introduction to Machine Learning",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 12.8,
+          "isPreview": true,
+          "description": "Machine learning explained. Watch “A Gentle Introduction to Machine Learning” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Setting up scikit-learn",
+          "videoId": "7z8-QWlbmoo",
+          "videoTitle": "What Is Scikit-Learn | Introduction To Scikit-Learn | Machine Learning Tutorial | Intellipaat",
+          "channel": "Intellipaat",
+          "durationMinutes": 13.0,
+          "isPreview": true,
+          "description": "Setting up scikit-learn. Watch “What Is Scikit-Learn | Introduction To Scikit-Learn | Machine Learning Tutorial | Intellipaat” by Intellipaat (third-party YouTube embed)."
+        },
+        {
+          "title": "Train/test splits and overfitting",
+          "videoId": "SjOfbbfI2qY",
+          "videoTitle": "Train Test Split with Python Machine Learning (Scikit-Learn)",
+          "channel": "Ryan & Matt Data Science",
+          "durationMinutes": 8.1,
+          "isPreview": false,
+          "description": "Train/test splits and overfitting. Watch “Train Test Split with Python Machine Learning (Scikit-Learn)” by Ryan & Matt Data Science (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Core Algorithms",
+      "lessons": [
+        {
+          "title": "Linear regression step by step",
+          "videoId": "PaFPbb66DxQ",
+          "videoTitle": "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 9.4,
+          "isPreview": false,
+          "description": "Linear regression step by step. Watch “The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Logistic regression for classification",
+          "videoId": "yIYKR4sgzI8",
+          "videoTitle": "StatQuest: Logistic Regression",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 8.8,
+          "isPreview": false,
+          "description": "Logistic regression for classification. Watch “StatQuest: Logistic Regression” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Decision trees and random forests",
+          "videoId": "J4Wdy0Wc_xQ",
+          "videoTitle": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 9.9,
+          "isPreview": false,
+          "description": "Decision trees and random forests. Watch “StatQuest: Random Forests Part 1 - Building, Using and Evaluating” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Evaluating models: precision, recall, ROC",
+          "videoId": "Kdsp6soqA7o",
+          "videoTitle": "Machine Learning Fundamentals: The Confusion Matrix",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 7.2,
+          "isPreview": false,
+          "description": "Evaluating models: precision, recall, ROC. Watch “Machine Learning Fundamentals: The Confusion Matrix” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Better Models",
+      "lessons": [
+        {
+          "title": "Clustering with K-means",
+          "videoId": "4b5d3muPQmA",
+          "videoTitle": "StatQuest: K-means clustering",
+          "channel": "StatQuest with Josh Starmer",
+          "durationMinutes": 8.5,
+          "isPreview": false,
+          "description": "Clustering with K-means. Watch “StatQuest: K-means clustering” by StatQuest with Josh Starmer (third-party YouTube embed)."
+        },
+        {
+          "title": "Feature engineering essentials",
+          "videoId": "pYVScuY-GPk",
+          "videoTitle": "What is feature engineering | Feature Engineering Tutorial Python # 1",
+          "channel": "codebasics",
+          "durationMinutes": 5.2,
+          "isPreview": false,
+          "description": "Feature engineering essentials. Watch “What is feature engineering | Feature Engineering Tutorial Python # 1” by codebasics (third-party YouTube embed)."
+        },
+        {
+          "title": "Pipelines and cross-validation",
+          "videoId": "xIqX1dqcNbY",
+          "videoTitle": "Scikit-Learn Model Pipeline Tutorial",
+          "channel": "Greg Hogg",
+          "durationMinutes": 16.8,
+          "isPreview": false,
+          "description": "Pipelines and cross-validation. Watch “Scikit-Learn Model Pipeline Tutorial” by Greg Hogg (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Beyond Classical ML",
+      "lessons": [
+        {
+          "title": "Neural networks introduction",
+          "videoId": "aircAruvnKk",
+          "videoTitle": "But what is a neural network? | Deep learning chapter 1",
+          "channel": "3Blue1Brown",
+          "durationMinutes": 18.7,
+          "isPreview": false,
+          "description": "Neural networks introduction. Watch “But what is a neural network? | Deep learning chapter 1” by 3Blue1Brown (third-party YouTube embed)."
+        },
+        {
+          "title": "ML projects and next steps",
+          "videoId": "7IgVGSaQPaw",
+          "videoTitle": "The Complete Machine Learning Roadmap",
+          "channel": "Programming with Mosh",
+          "durationMinutes": 5.4,
+          "isPreview": false,
+          "description": "ML projects and next steps. Watch “The Complete Machine Learning Roadmap” by Programming with Mosh (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "cyber-security-essentials": [
+    {
+      "title": "Security Foundations",
+      "lessons": [
+        {
+          "title": "Cyber security and the CIA triad",
+          "videoId": "SBcDGb9l6yo",
+          "videoTitle": "The CIA Triad - CompTIA Security+ SY0-701 - 1.2",
+          "channel": "Professor Messer",
+          "durationMinutes": 5.3,
+          "isPreview": true,
+          "description": "Cyber security and the CIA triad. Watch “The CIA Triad - CompTIA Security+ SY0-701 - 1.2” by Professor Messer (third-party YouTube embed)."
+        },
+        {
+          "title": "How networks work",
+          "videoId": "oHQvWa6J8dU",
+          "videoTitle": "Basics of Networking for Beginners | Getting Started With Networking | Computer Networks|Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 12.3,
+          "isPreview": true,
+          "description": "How networks work. Watch “Basics of Networking for Beginners | Getting Started With Networking | Computer Networks|Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Malware and common threats",
+          "videoId": "-eZs8wjjGGE",
+          "videoTitle": "An Overview of Malware - CompTIA Security+ SY0-701 - 2.4",
+          "channel": "Professor Messer",
+          "durationMinutes": 6.1,
+          "isPreview": false,
+          "description": "Malware and common threats. Watch “An Overview of Malware - CompTIA Security+ SY0-701 - 2.4” by Professor Messer (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Protecting Accounts & Data",
+      "lessons": [
+        {
+          "title": "Passwords, MFA, and password managers",
+          "videoId": "xSGJQWxeflk",
+          "videoTitle": "Passwords, 2FA, and Passkeys Explained (In Plain English)",
+          "channel": "Chad Ryan",
+          "durationMinutes": 11.4,
+          "isPreview": false,
+          "description": "Passwords, MFA, and password managers. Watch “Passwords, 2FA, and Passkeys Explained (In Plain English)” by Chad Ryan (third-party YouTube embed)."
+        },
+        {
+          "title": "Phishing and social engineering",
+          "videoId": "XBkzBrXlle0",
+          "videoTitle": "Phishing Explained In 6 Minutes | What Is A Phishing Attack? | Phishing Attack | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 6.8,
+          "isPreview": false,
+          "description": "Phishing and social engineering. Watch “Phishing Explained In 6 Minutes | What Is A Phishing Attack? | Phishing Attack | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Encryption basics",
+          "videoId": "z2aueocJE8Q",
+          "videoTitle": "Symmetric vs. Asymmetric Encryption - CompTIA Security+ SY0-401: 6.1",
+          "channel": "Professor Messer",
+          "durationMinutes": 4.3,
+          "isPreview": false,
+          "description": "Encryption basics. Watch “Symmetric vs. Asymmetric Encryption - CompTIA Security+ SY0-401: 6.1” by Professor Messer (third-party YouTube embed)."
+        },
+        {
+          "title": "Web vulnerabilities and the OWASP Top 10",
+          "videoId": "kdTkj6DdbCg",
+          "videoTitle": "OWASP Top 10 2021 Explained | Web Application Vulnerabilities",
+          "channel": "Cyber Gray Matter",
+          "durationMinutes": 13.6,
+          "isPreview": false,
+          "description": "Web vulnerabilities and the OWASP Top 10. Watch “OWASP Top 10 2021 Explained | Web Application Vulnerabilities” by Cyber Gray Matter (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Hands-On Security",
+      "lessons": [
+        {
+          "title": "Ethical hacking and penetration testing",
+          "videoId": "XLvPpirlmEs",
+          "videoTitle": "What Is Ethical Hacking? | Ethical Hacking In 8 Minutes | Ethical Hacking Explanation | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 8.5,
+          "isPreview": false,
+          "description": "Ethical hacking and penetration testing. Watch “What Is Ethical Hacking? | Ethical Hacking In 8 Minutes | Ethical Hacking Explanation | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Network scanning with Nmap",
+          "videoId": "4t4kBkMsDbQ",
+          "videoTitle": "Nmap Tutorial to find Network Vulnerabilities",
+          "channel": "NetworkChuck",
+          "durationMinutes": 17.1,
+          "isPreview": false,
+          "description": "Network scanning with Nmap. Watch “Nmap Tutorial to find Network Vulnerabilities” by NetworkChuck (third-party YouTube embed)."
+        },
+        {
+          "title": "Incident response fundamentals",
+          "videoId": "X2UiMLxRdhE",
+          "videoTitle": "Incident Response - CompTIA Security+ SY0-701 - 4.8",
+          "channel": "Professor Messer",
+          "durationMinutes": 9.2,
+          "isPreview": false,
+          "description": "Incident response fundamentals. Watch “Incident Response - CompTIA Security+ SY0-701 - 4.8” by Professor Messer (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Practice & Career Path",
+      "lessons": [
+        {
+          "title": "Security labs and practice",
+          "videoId": "pEbZo1epJ4Q",
+          "videoTitle": "How to Setup TryHackMe  (Get Practical Cybersecurity Skills)",
+          "channel": "Simply Cyber - Gerald Auger, PhD",
+          "durationMinutes": 14.6,
+          "isPreview": false,
+          "description": "Security labs and practice. Watch “How to Setup TryHackMe  (Get Practical Cybersecurity Skills)” by Simply Cyber - Gerald Auger, PhD (third-party YouTube embed)."
+        },
+        {
+          "title": "Cyber security career roadmap",
+          "videoId": "v7BNtpw53AA",
+          "videoTitle": "The Complete Cybersecurity Roadmap: Land a Cybersecurity Job in 10 Months",
+          "channel": "Programming with Mosh",
+          "durationMinutes": 5.9,
+          "isPreview": false,
+          "description": "Cyber security career roadmap. Watch “The Complete Cybersecurity Roadmap: Land a Cybersecurity Job in 10 Months” by Programming with Mosh (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "flutter-mobile-apps": [
+    {
+      "title": "Flutter Foundations",
+      "lessons": [
+        {
+          "title": "Flutter explained: one codebase, every platform",
+          "videoId": "1xipg02Wu8s",
+          "videoTitle": "Flutter Basic Training - 12 Minute Bootcamp",
+          "channel": "Fireship",
+          "durationMinutes": 12.2,
+          "isPreview": true,
+          "description": "Flutter explained: one codebase, every platform. Watch “Flutter Basic Training - 12 Minute Bootcamp” by Fireship (third-party YouTube embed)."
+        },
+        {
+          "title": "Installing Flutter and creating a project",
+          "videoId": "1ukSR1GRtMU",
+          "videoTitle": "Flutter Tutorial for Beginners #1 - Intro & Setup",
+          "channel": "Net Ninja",
+          "durationMinutes": 12.1,
+          "isPreview": true,
+          "description": "Installing Flutter and creating a project. Watch “Flutter Tutorial for Beginners #1 - Intro & Setup” by Net Ninja (third-party YouTube embed)."
+        },
+        {
+          "title": "Dart language essentials",
+          "videoId": "rUs7H9fZdV4",
+          "videoTitle": "Dart Data Types and Variables. Dart Tutorial for Flutter #3.1",
+          "channel": "Smartherd",
+          "durationMinutes": 8.0,
+          "isPreview": false,
+          "description": "Dart language essentials. Watch “Dart Data Types and Variables. Dart Tutorial for Flutter #3.1” by Smartherd (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Building UIs",
+      "lessons": [
+        {
+          "title": "Widgets: stateless vs stateful",
+          "videoId": "HsVUC6CcOqY",
+          "videoTitle": "Stateless vs Stateful | Flutter Example",
+          "channel": "Learn Flutter with Me",
+          "durationMinutes": 6.8,
+          "isPreview": false,
+          "description": "Widgets: stateless vs stateful. Watch “Stateless vs Stateful | Flutter Example” by Learn Flutter with Me (third-party YouTube embed)."
+        },
+        {
+          "title": "Layouts with Row, Column, and Container",
+          "videoId": "yYxueTNIDlA",
+          "videoTitle": "Flutter Layout Basics: Row, Column, Stack, Expanded, Container, ListView, GridView",
+          "channel": "HeyFlutter․com",
+          "durationMinutes": 12.0,
+          "isPreview": false,
+          "description": "Layouts with Row, Column, and Container. Watch “Flutter Layout Basics: Row, Column, Stack, Expanded, Container, ListView, GridView” by HeyFlutter․com (third-party YouTube embed)."
+        },
+        {
+          "title": "State and setState",
+          "videoId": "vU9xDLdEZtU",
+          "videoTitle": "Managing State in Flutter - Introducing Flutter",
+          "channel": "Flutter",
+          "durationMinutes": 5.7,
+          "isPreview": false,
+          "description": "State and setState. Watch “Managing State in Flutter - Introducing Flutter” by Flutter (third-party YouTube embed)."
+        },
+        {
+          "title": "Navigation between screens",
+          "videoId": "yuGaEsLRB38",
+          "videoTitle": "Flutter Tutorial - How To Navigate to New Screen and Back | Navigator Push/Pop Routes",
+          "channel": "HeyFlutter․com",
+          "durationMinutes": 6.4,
+          "isPreview": false,
+          "description": "Navigation between screens. Watch “Flutter Tutorial - How To Navigate to New Screen and Back | Navigator Push/Pop Routes” by HeyFlutter․com (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Real App Features",
+      "lessons": [
+        {
+          "title": "State management with Provider",
+          "videoId": "FUDhozpnTUw",
+          "videoTitle": "Flutter Provider EASY Tutorial",
+          "channel": "Flutter Mapp",
+          "durationMinutes": 9.7,
+          "isPreview": false,
+          "description": "State management with Provider. Watch “Flutter Provider EASY Tutorial” by Flutter Mapp (third-party YouTube embed)."
+        },
+        {
+          "title": "Fetching data from an API",
+          "videoId": "4hq_Kwu7sgU",
+          "videoTitle": "Flutter Tutorial - HTTP Requests and REST API (GET, POST, PUT and DELETE)",
+          "channel": "HeyFlutter․com",
+          "durationMinutes": 4.5,
+          "isPreview": false,
+          "description": "Fetching data from an API. Watch “Flutter Tutorial - HTTP Requests and REST API (GET, POST, PUT and DELETE)” by HeyFlutter․com (third-party YouTube embed)."
+        },
+        {
+          "title": "Forms and user input",
+          "videoId": "nFSL-CqwRDo",
+          "videoTitle": "How to create and validate forms in Flutter",
+          "channel": "The Flutter Factory",
+          "durationMinutes": 22.9,
+          "isPreview": false,
+          "description": "Forms and user input. Watch “How to create and validate forms in Flutter” by The Flutter Factory (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Release & Next Steps",
+      "lessons": [
+        {
+          "title": "Building and releasing your app",
+          "videoId": "g0GNuoCOtaQ",
+          "videoTitle": "Flutter Tutorial - How To Publish Flutter App On Play Store [2024] Build, Release & Deploy App",
+          "channel": "HeyFlutter․com",
+          "durationMinutes": 21.2,
+          "isPreview": false,
+          "description": "Building and releasing your app. Watch “Flutter Tutorial - How To Publish Flutter App On Play Store [2024] Build, Release & Deploy App” by HeyFlutter․com (third-party YouTube embed)."
+        },
+        {
+          "title": "Flutter roadmap and next steps",
+          "videoId": "oIzwUPr6Eow",
+          "videoTitle": "Flutter Roadmap 2025 | Become a Flutter Developer! (step-by-step guide)",
+          "channel": "HeyFlutter․com",
+          "durationMinutes": 5.9,
+          "isPreview": false,
+          "description": "Flutter roadmap and next steps. Watch “Flutter Roadmap 2025 | Become a Flutter Developer! (step-by-step guide)” by HeyFlutter․com (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "business-analytics": [
+    {
+      "title": "Analytics Foundations",
+      "lessons": [
+        {
+          "title": "Business analytics for managers",
+          "videoId": "diaZdX1s5L4",
+          "videoTitle": "Introduction to Business Analytics (Updated Edition)",
+          "channel": "Cody Baldwin",
+          "durationMinutes": 11.6,
+          "isPreview": true,
+          "description": "Business analytics for managers. Watch “Introduction to Business Analytics (Updated Edition)” by Cody Baldwin (third-party YouTube embed)."
+        },
+        {
+          "title": "Excel essentials for analysis",
+          "videoId": "0tdlR1rBwkM",
+          "videoTitle": "Excel Tutorial for Beginners | How to Use Excel",
+          "channel": "Leila Gharani",
+          "durationMinutes": 15.9,
+          "isPreview": true,
+          "description": "Excel essentials for analysis. Watch “Excel Tutorial for Beginners | How to Use Excel” by Leila Gharani (third-party YouTube embed)."
+        },
+        {
+          "title": "KPIs and metrics that matter",
+          "videoId": "ItZlTixh6Bs",
+          "videoTitle": "What are KPIs and Metrics? | Data Fundamental for Beginners",
+          "channel": "Alex The Analyst",
+          "durationMinutes": 5.8,
+          "isPreview": false,
+          "description": "KPIs and metrics that matter. Watch “What are KPIs and Metrics? | Data Fundamental for Beginners” by Alex The Analyst (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Analyzing Business Data",
+      "lessons": [
+        {
+          "title": "PivotTables and data summaries",
+          "videoId": "UsdedFoTA68",
+          "videoTitle": "Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!)",
+          "channel": "Leila Gharani",
+          "durationMinutes": 13.4,
+          "isPreview": false,
+          "description": "PivotTables and data summaries. Watch “Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!)” by Leila Gharani (third-party YouTube embed)."
+        },
+        {
+          "title": "Cleaning data in Excel",
+          "videoId": "_jmiEGZ6PIY",
+          "videoTitle": "Cleaning Data in Excel | Excel Tutorials for Beginners",
+          "channel": "Alex The Analyst",
+          "durationMinutes": 21.1,
+          "isPreview": false,
+          "description": "Cleaning data in Excel. Watch “Cleaning Data in Excel | Excel Tutorials for Beginners” by Alex The Analyst (third-party YouTube embed)."
+        },
+        {
+          "title": "Charts and dashboards that communicate",
+          "videoId": "1ic8E58Bo2M",
+          "videoTitle": "Interactive Excel Dashboard Tutorial in 3 Steps (+ FREE Template)",
+          "channel": "MyOnlineTrainingHub",
+          "durationMinutes": 18.9,
+          "isPreview": false,
+          "description": "Charts and dashboards that communicate. Watch “Interactive Excel Dashboard Tutorial in 3 Steps (+ FREE Template)” by MyOnlineTrainingHub (third-party YouTube embed)."
+        },
+        {
+          "title": "SQL basics for analysts",
+          "videoId": "kbKty5ZVKMY",
+          "videoTitle": "Learn Basic SQL in 15 Minutes | Business Intelligence For Beginners | SQL Tutorial For Beginners 1/3",
+          "channel": "Adam Finer - Learn BI",
+          "durationMinutes": 17.7,
+          "isPreview": false,
+          "description": "SQL basics for analysts. Watch “Learn Basic SQL in 15 Minutes | Business Intelligence For Beginners | SQL Tutorial For Beginners 1/3” by Adam Finer - Learn BI (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Decisions With Data",
+      "lessons": [
+        {
+          "title": "Statistics for business decisions",
+          "videoId": "EevYFzAqJ2M",
+          "videoTitle": "Making Data-driven Decisions in Business | Google Data Analytics Certificate",
+          "channel": "Grow with Google",
+          "durationMinutes": 23.7,
+          "isPreview": false,
+          "description": "Statistics for business decisions. Watch “Making Data-driven Decisions in Business | Google Data Analytics Certificate” by Grow with Google (third-party YouTube embed)."
+        },
+        {
+          "title": "Forecasting trends",
+          "videoId": "j22tLUQQDh4",
+          "videoTitle": "Forecasting in Excel with Seasonality (Forecast Sheet)",
+          "channel": "Leila Gharani",
+          "durationMinutes": 5.7,
+          "isPreview": false,
+          "description": "Forecasting trends. Watch “Forecasting in Excel with Seasonality (Forecast Sheet)” by Leila Gharani (third-party YouTube embed)."
+        },
+        {
+          "title": "A/B testing explained",
+          "videoId": "-5TUMDjcJ0g",
+          "videoTitle": "What Is A/B Testing? | A/B Testing Explained In 12 Minutes | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 11.2,
+          "isPreview": false,
+          "description": "A/B testing explained. Watch “What Is A/B Testing? | A/B Testing Explained In 12 Minutes | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Storytelling & BI Tools",
+      "lessons": [
+        {
+          "title": "Data storytelling for stakeholders",
+          "videoId": "H79S8YDuYUU",
+          "videoTitle": "Data Storytelling 101 | Think Like a Data Analyst",
+          "channel": "Christine Jiang",
+          "durationMinutes": 12.9,
+          "isPreview": false,
+          "description": "Data storytelling for stakeholders. Watch “Data Storytelling 101 | Think Like a Data Analyst” by Christine Jiang (third-party YouTube embed)."
+        },
+        {
+          "title": "BI tools and your analytics roadmap",
+          "videoId": "kGPr-RYZT2o",
+          "videoTitle": "Power BI Explained In 5 Minutes | What Is Power BI? | Power BI Tutorial For Beginners | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 5.2,
+          "isPreview": false,
+          "description": "BI tools and your analytics roadmap. Watch “Power BI Explained In 5 Minutes | What Is Power BI? | Power BI Tutorial For Beginners | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "javascript-fundamentals": [
+    {
+      "title": "JavaScript Foundations",
+      "lessons": [
+        {
+          "title": "JavaScript explained: where it runs",
+          "videoId": "lkIFF4maKMU",
+          "videoTitle": "100+ JavaScript Concepts you Need to Know",
+          "channel": "Fireship",
+          "durationMinutes": 12.4,
+          "isPreview": true,
+          "description": "JavaScript explained: where it runs. Watch “100+ JavaScript Concepts you Need to Know” by Fireship (third-party YouTube embed)."
+        },
+        {
+          "title": "Console, scripts, and your first program",
+          "videoId": "Ihy0QziLDf0",
+          "videoTitle": "JavaScript tutorial for beginners 🌐",
+          "channel": "Bro Code",
+          "durationMinutes": 12.1,
+          "isPreview": true,
+          "description": "Console, scripts, and your first program. Watch “JavaScript tutorial for beginners 🌐” by Bro Code (third-party YouTube embed)."
+        },
+        {
+          "title": "Variables with let, const, and var",
+          "videoId": "XgSjoHgy3Rk",
+          "videoTitle": "JavaScript Let vs Var vs Constant | Mosh",
+          "channel": "Programming with Mosh",
+          "durationMinutes": 6.8,
+          "isPreview": false,
+          "description": "Variables with let, const, and var. Watch “JavaScript Let vs Var vs Constant | Mosh” by Programming with Mosh (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Core Language",
+      "lessons": [
+        {
+          "title": "Data types and operators",
+          "videoId": "nCwQY8inRvU",
+          "videoTitle": "#5 Data Types in JavaScript - 1 | JavaScript Tutorial",
+          "channel": "Telusko",
+          "durationMinutes": 12.5,
+          "isPreview": false,
+          "description": "Data types and operators. Watch “#5 Data Types in JavaScript - 1 | JavaScript Tutorial” by Telusko (third-party YouTube embed)."
+        },
+        {
+          "title": "Functions and arrow functions",
+          "videoId": "h33Srr5J9nY",
+          "videoTitle": "JavaScript ES6 Arrow Functions Tutorial",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 9.5,
+          "isPreview": false,
+          "description": "Functions and arrow functions. Watch “JavaScript ES6 Arrow Functions Tutorial” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Arrays and array methods",
+          "videoId": "R8rmfD9Y5-c",
+          "videoTitle": "8 Must Know JavaScript Array Methods",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 10.1,
+          "isPreview": false,
+          "description": "Arrays and array methods. Watch “8 Must Know JavaScript Array Methods” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Objects and destructuring",
+          "videoId": "UHZcJyVXtLo",
+          "videoTitle": "JavaScript DESTRUCTURING in 8 minutes! 💥",
+          "channel": "Bro Code",
+          "durationMinutes": 8.7,
+          "isPreview": false,
+          "description": "Objects and destructuring. Watch “JavaScript DESTRUCTURING in 8 minutes! 💥” by Bro Code (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "JavaScript in the Browser",
+      "lessons": [
+        {
+          "title": "DOM manipulation basics",
+          "videoId": "y17RuWkWdn8",
+          "videoTitle": "Learn DOM Manipulation In 18 Minutes",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 18.6,
+          "isPreview": false,
+          "description": "DOM manipulation basics. Watch “Learn DOM Manipulation In 18 Minutes” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Events and interactivity",
+          "videoId": "F3odgpghXzY",
+          "videoTitle": "addEventListener() - Beau teaches JavaScript",
+          "channel": "freeCodeCamp.org",
+          "durationMinutes": 5.5,
+          "isPreview": false,
+          "description": "Events and interactivity. Watch “addEventListener() - Beau teaches JavaScript” by freeCodeCamp.org (third-party YouTube embed)."
+        },
+        {
+          "title": "Async JavaScript: promises and fetch",
+          "videoId": "PoRJizFvM7s",
+          "videoTitle": "Async JS Crash Course - Callbacks, Promises, Async Await",
+          "channel": "Traversy Media",
+          "durationMinutes": 24.5,
+          "isPreview": false,
+          "description": "Async JavaScript: promises and fetch. Watch “Async JS Crash Course - Callbacks, Promises, Async Await” by Traversy Media (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Modules, Projects & Roadmap",
+      "lessons": [
+        {
+          "title": "ES modules and organizing code",
+          "videoId": "cRHQNNcYf6s",
+          "videoTitle": "JavaScript ES6 Modules",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 7.7,
+          "isPreview": false,
+          "description": "ES modules and organizing code. Watch “JavaScript ES6 Modules” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Projects and your JavaScript roadmap",
+          "videoId": "roumzWd4XJU",
+          "videoTitle": "5 Javascript Projects to Build (For Beginners)",
+          "channel": "Andy Sterkowitz",
+          "durationMinutes": 10.3,
+          "isPreview": false,
+          "description": "Projects and your JavaScript roadmap. Watch “5 Javascript Projects to Build (For Beginners)” by Andy Sterkowitz (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "node-js-apis": [
+    {
+      "title": "Node & Express Foundations",
+      "lessons": [
+        {
+          "title": "Node.js explained",
+          "videoId": "ENrzD9HAZK4",
+          "videoTitle": "Node.js Ultimate Beginner’s Guide in 7 Easy Steps",
+          "channel": "Fireship",
+          "durationMinutes": 16.3,
+          "isPreview": true,
+          "description": "Node.js explained. Watch “Node.js Ultimate Beginner’s Guide in 7 Easy Steps” by Fireship (third-party YouTube embed)."
+        },
+        {
+          "title": "Express server from scratch",
+          "videoId": "dyMCr2lD5k0",
+          "videoTitle": "Express JS In 15 Minutes | Introduction To Express JS | Express JS Tutorial | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 15.2,
+          "isPreview": true,
+          "description": "Express server from scratch. Watch “Express JS In 15 Minutes | Introduction To Express JS | Express JS Tutorial | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        },
+        {
+          "title": "Routing and middleware",
+          "videoId": "lY6icfhap2o",
+          "videoTitle": "Learn Express Middleware In 14 Minutes",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 14.8,
+          "isPreview": false,
+          "description": "Routing and middleware. Watch “Learn Express Middleware In 14 Minutes” by Web Dev Simplified (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Building REST APIs",
+      "lessons": [
+        {
+          "title": "REST API design principles",
+          "videoId": "-MTSQjw5DrM",
+          "videoTitle": "RESTful APIs in 100 Seconds // Build an API from Scratch with Node.js Express",
+          "channel": "Fireship",
+          "durationMinutes": 11.3,
+          "isPreview": false,
+          "description": "REST API design principles. Watch “RESTful APIs in 100 Seconds // Build an API from Scratch with Node.js Express” by Fireship (third-party YouTube embed)."
+        },
+        {
+          "title": "Validation and request handling",
+          "videoId": "OezCC-BMZLw",
+          "videoTitle": "Node Express REST API - Request Validation Tutorial",
+          "channel": "Dev Shack Coding Academy",
+          "durationMinutes": 8.0,
+          "isPreview": false,
+          "description": "Validation and request handling. Watch “Node Express REST API - Request Validation Tutorial” by Dev Shack Coding Academy (third-party YouTube embed)."
+        },
+        {
+          "title": "MongoDB with Mongoose",
+          "videoId": "DZBGEVgL2eE",
+          "videoTitle": "Mongoose Crash Course - Beginner Through Advanced",
+          "channel": "Web Dev Simplified",
+          "durationMinutes": 33.6,
+          "isPreview": false,
+          "description": "MongoDB with Mongoose. Watch “Mongoose Crash Course - Beginner Through Advanced” by Web Dev Simplified (third-party YouTube embed)."
+        },
+        {
+          "title": "Authentication with JWT",
+          "videoId": "dX_LteE0NFM",
+          "videoTitle": "Learn JWT in 10 Minutes with Express, Node, and Cookie Parser",
+          "channel": "Web Dev Cody",
+          "durationMinutes": 10.3,
+          "isPreview": false,
+          "description": "Authentication with JWT. Watch “Learn JWT in 10 Minutes with Express, Node, and Cookie Parser” by Web Dev Cody (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Production APIs",
+      "lessons": [
+        {
+          "title": "Error handling patterns",
+          "videoId": "DyqVqaf1KnA",
+          "videoTitle": "Error Handling in Express",
+          "channel": "Jan Goebel",
+          "durationMinutes": 12.8,
+          "isPreview": false,
+          "description": "Error handling patterns. Watch “Error Handling in Express” by Jan Goebel (third-party YouTube embed)."
+        },
+        {
+          "title": "Testing APIs",
+          "videoId": "T2sYitv2OAY",
+          "videoTitle": "Supertest express tutorial | Node REST API testing",
+          "channel": "Jan Goebel",
+          "durationMinutes": 10.1,
+          "isPreview": false,
+          "description": "Testing APIs. Watch “Supertest express tutorial | Node REST API testing” by Jan Goebel (third-party YouTube embed)."
+        },
+        {
+          "title": "API security and rate limiting",
+          "videoId": "FsB_nRGdeLs",
+          "videoTitle": "API Security Explained: Rate Limiting, CORS, SQL Injection, CSRF, XSS & More",
+          "channel": "Hayk Simonyan",
+          "durationMinutes": 8.7,
+          "isPreview": false,
+          "description": "API security and rate limiting. Watch “API Security Explained: Rate Limiting, CORS, SQL Injection, CSRF, XSS & More” by Hayk Simonyan (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Deployment & Architecture",
+      "lessons": [
+        {
+          "title": "Deploying a Node API",
+          "videoId": "yln_CffenYw",
+          "videoTitle": "Node.js Tutorial - 63 - Deploying Node.js App",
+          "channel": "Codevolution",
+          "durationMinutes": 4.9,
+          "isPreview": false,
+          "description": "Deploying a Node API. Watch “Node.js Tutorial - 63 - Deploying Node.js App” by Codevolution (third-party YouTube embed)."
+        },
+        {
+          "title": "Scaling and API architecture",
+          "videoId": "VmY22KuRDbk",
+          "videoTitle": "How to implement Clean Architecture in Node.js (and why it's important)",
+          "channel": "Web Dev Cody",
+          "durationMinutes": 19.5,
+          "isPreview": false,
+          "description": "Scaling and API architecture. Watch “How to implement Clean Architecture in Node.js (and why it's important)” by Web Dev Cody (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "deep-learning-pytorch": [
+    {
+      "title": "Deep Learning Foundations",
+      "lessons": [
+        {
+          "title": "Neural networks: the big picture",
+          "videoId": "IHZwWFHWa-w",
+          "videoTitle": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+          "channel": "3Blue1Brown",
+          "durationMinutes": 20.6,
+          "isPreview": true,
+          "description": "Neural networks: the big picture. Watch “Gradient descent, how neural networks learn | Deep Learning Chapter 2” by 3Blue1Brown (third-party YouTube embed)."
+        },
+        {
+          "title": "PyTorch tensors essentials",
+          "videoId": "exaWOE8jvy8",
+          "videoTitle": "PyTorch Tutorial 02 - Tensor Basics",
+          "channel": "Patrick Loeber",
+          "durationMinutes": 18.5,
+          "isPreview": true,
+          "description": "PyTorch tensors essentials. Watch “PyTorch Tutorial 02 - Tensor Basics” by Patrick Loeber (third-party YouTube embed)."
+        },
+        {
+          "title": "Autograd and gradient descent",
+          "videoId": "ksNGRK_qrE8",
+          "videoTitle": "PyTorch Autograd Explained | Autograd PyTorch Tutorial | PyTorch Tutorial For Beginners| Intellipaat",
+          "channel": "Intellipaat",
+          "durationMinutes": 7.5,
+          "isPreview": false,
+          "description": "Autograd and gradient descent. Watch “PyTorch Autograd Explained | Autograd PyTorch Tutorial | PyTorch Tutorial For Beginners| Intellipaat” by Intellipaat (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Training Models",
+      "lessons": [
+        {
+          "title": "Building models with nn.Module",
+          "videoId": "JHWqWIoac2I",
+          "videoTitle": "Create a Basic Neural Network Model - Deep Learning with PyTorch 5",
+          "channel": "John Elder",
+          "durationMinutes": 15.7,
+          "isPreview": false,
+          "description": "Building models with nn.Module. Watch “Create a Basic Neural Network Model - Deep Learning with PyTorch 5” by John Elder (third-party YouTube embed)."
+        },
+        {
+          "title": "The training loop step by step",
+          "videoId": "VVDHU_TWwUg",
+          "videoTitle": "PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer",
+          "channel": "Patrick Loeber",
+          "durationMinutes": 14.3,
+          "isPreview": false,
+          "description": "The training loop step by step. Watch “PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer” by Patrick Loeber (third-party YouTube embed)."
+        },
+        {
+          "title": "Convolutional networks for images",
+          "videoId": "py5byOOHZM8",
+          "videoTitle": "CNN: Convolutional Neural Networks Explained - Computerphile",
+          "channel": "Computerphile",
+          "durationMinutes": 14.3,
+          "isPreview": false,
+          "description": "Convolutional networks for images. Watch “CNN: Convolutional Neural Networks Explained - Computerphile” by Computerphile (third-party YouTube embed)."
+        },
+        {
+          "title": "Sequence models and RNNs",
+          "videoId": "Y2wfIKQyd1I",
+          "videoTitle": "What is Recurrent Neural Network (RNN)? Deep Learning Tutorial 33 (Tensorflow, Keras & Python)",
+          "channel": "codebasics",
+          "durationMinutes": 16.0,
+          "isPreview": false,
+          "description": "Sequence models and RNNs. Watch “What is Recurrent Neural Network (RNN)? Deep Learning Tutorial 33 (Tensorflow, Keras & Python)” by codebasics (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Advanced Deep Learning",
+      "lessons": [
+        {
+          "title": "Transfer learning in practice",
+          "videoId": "K0lWSB2QoIQ",
+          "videoTitle": "PyTorch Tutorial 15 - Transfer Learning",
+          "channel": "Patrick Loeber",
+          "durationMinutes": 14.9,
+          "isPreview": false,
+          "description": "Transfer learning in practice. Watch “PyTorch Tutorial 15 - Transfer Learning” by Patrick Loeber (third-party YouTube embed)."
+        },
+        {
+          "title": "Attention and transformers",
+          "videoId": "eMlx5fFNoYc",
+          "videoTitle": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+          "channel": "3Blue1Brown",
+          "durationMinutes": 26.2,
+          "isPreview": false,
+          "description": "Attention and transformers. Watch “Attention in transformers, step-by-step | Deep Learning Chapter 6” by 3Blue1Brown (third-party YouTube embed)."
+        },
+        {
+          "title": "Regularization: dropout and weight decay",
+          "videoId": "lcI8ukTUEbo",
+          "videoTitle": "Dropout Regularization | Deep Learning Tutorial 20 (Tensorflow2.0, Keras & Python)",
+          "channel": "codebasics",
+          "durationMinutes": 19.0,
+          "isPreview": false,
+          "description": "Regularization: dropout and weight decay. Watch “Dropout Regularization | Deep Learning Tutorial 20 (Tensorflow2.0, Keras & Python)” by codebasics (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Deployment & Research Path",
+      "lessons": [
+        {
+          "title": "Saving and deploying models",
+          "videoId": "9L9jEOwRrCg",
+          "videoTitle": "PyTorch Tutorial 17 - Saving and Loading Models",
+          "channel": "Patrick Loeber",
+          "durationMinutes": 18.4,
+          "isPreview": false,
+          "description": "Saving and deploying models. Watch “PyTorch Tutorial 17 - Saving and Loading Models” by Patrick Loeber (third-party YouTube embed)."
+        },
+        {
+          "title": "Deep learning research roadmap",
+          "videoId": "JZvUJucd_UY",
+          "videoTitle": "AI & ML Career Roadmap 2027 | Learn Python, Machine Learning & Deep Learning | Simplilearn",
+          "channel": "Simplilearn",
+          "durationMinutes": 19.8,
+          "isPreview": false,
+          "description": "Deep learning research roadmap. Watch “AI & ML Career Roadmap 2027 | Learn Python, Machine Learning & Deep Learning | Simplilearn” by Simplilearn (third-party YouTube embed)."
+        }
+      ]
+    }
+  ],
+  "design-systems-figma": [
+    {
+      "title": "Design System Foundations",
+      "lessons": [
+        {
+          "title": "What a design system is",
+          "videoId": "G1xmkQeExJo",
+          "videoTitle": "Create a Figma Design System - Fundamentals (Part 1)",
+          "channel": "Mizko",
+          "durationMinutes": 13.7,
+          "isPreview": true,
+          "description": "What a design system is. Watch “Create a Figma Design System - Fundamentals (Part 1)” by Mizko (third-party YouTube embed)."
+        },
+        {
+          "title": "Design tokens explained",
+          "videoId": "JyCmacSyDY4",
+          "videoTitle": "Tokens, variables, and styles - Update: Introduction to design systems",
+          "channel": "Figma",
+          "durationMinutes": 13.2,
+          "isPreview": true,
+          "description": "Design tokens explained. Watch “Tokens, variables, and styles - Update: Introduction to design systems” by Figma (third-party YouTube embed)."
+        },
+        {
+          "title": "Color and typography foundations",
+          "videoId": "APNWWhXIg04",
+          "videoTitle": "Figma tutorial: Variables for typography",
+          "channel": "Figma",
+          "durationMinutes": 13.0,
+          "isPreview": false,
+          "description": "Color and typography foundations. Watch “Figma tutorial: Variables for typography” by Figma (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Building the System",
+      "lessons": [
+        {
+          "title": "Components and variants",
+          "videoId": "aGvWDDPsjUM",
+          "videoTitle": "Figma components and variants for beginners",
+          "channel": "Flux Academy",
+          "durationMinutes": 12.1,
+          "isPreview": false,
+          "description": "Components and variants. Watch “Figma components and variants for beginners” by Flux Academy (third-party YouTube embed)."
+        },
+        {
+          "title": "Advanced auto layout",
+          "videoId": "1odqpkfkDL8",
+          "videoTitle": "A Guide to Auto Layout: Best Practices, Tips & Tricks | Figma",
+          "channel": "Figma",
+          "durationMinutes": 23.0,
+          "isPreview": false,
+          "description": "Advanced auto layout. Watch “A Guide to Auto Layout: Best Practices, Tips & Tricks | Figma” by Figma (third-party YouTube embed)."
+        },
+        {
+          "title": "Variables and modes",
+          "videoId": "1ONxxlJnvdM",
+          "videoTitle": "Figma tutorial: Intro to variables",
+          "channel": "Figma",
+          "durationMinutes": 14.8,
+          "isPreview": false,
+          "description": "Variables and modes. Watch “Figma tutorial: Intro to variables” by Figma (third-party YouTube embed)."
+        },
+        {
+          "title": "Documenting components",
+          "videoId": "sHF6JSPWbzM",
+          "videoTitle": "Define your design system's documentation - Lesson 2 part 3 : Introduction to design systems",
+          "channel": "Figma",
+          "durationMinutes": 5.8,
+          "isPreview": false,
+          "description": "Documenting components. Watch “Define your design system's documentation - Lesson 2 part 3 : Introduction to design systems” by Figma (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Systems at Scale",
+      "lessons": [
+        {
+          "title": "Accessibility in design systems",
+          "videoId": "6UXHvYIxx1w",
+          "videoTitle": "UI Accessibility Basics — How to Use Figma’s Contrast Checker",
+          "channel": "Deziko",
+          "durationMinutes": 5.5,
+          "isPreview": false,
+          "description": "Accessibility in design systems. Watch “UI Accessibility Basics — How to Use Figma’s Contrast Checker” by Deziko (third-party YouTube embed)."
+        },
+        {
+          "title": "Governance and contribution",
+          "videoId": "5Zc3W4NpiA8",
+          "videoTitle": "A Design System Governance Process",
+          "channel": "Brad Frost",
+          "durationMinutes": 18.9,
+          "isPreview": false,
+          "description": "Governance and contribution. Watch “A Design System Governance Process” by Brad Frost (third-party YouTube embed)."
+        },
+        {
+          "title": "Design-to-code handoff",
+          "videoId": "xCJsRuH7v9w",
+          "videoTitle": "Figma tutorial: Collaboration and handoff in Dev Mode",
+          "channel": "Figma",
+          "durationMinutes": 6.5,
+          "isPreview": false,
+          "description": "Design-to-code handoff. Watch “Figma tutorial: Collaboration and handoff in Dev Mode” by Figma (third-party YouTube embed)."
+        }
+      ]
+    },
+    {
+      "title": "Auditing & Growing the System",
+      "lessons": [
+        {
+          "title": "Auditing and migrating a system",
+          "videoId": "zXq9V22VVGA",
+          "videoTitle": "Capturing App Design System Components Tutorial - Figma Community Template",
+          "channel": "Headway",
+          "durationMinutes": 5.7,
+          "isPreview": false,
+          "description": "Auditing and migrating a system. Watch “Capturing App Design System Components Tutorial - Figma Community Template” by Headway (third-party YouTube embed)."
+        },
+        {
+          "title": "Design systems career and next steps",
+          "videoId": "BISC15OPeGA",
+          "videoTitle": "5 Best Design Systems and How to Learn (and Steal) From Them",
+          "channel": "Elizabeth Alli - DesignerUp",
+          "durationMinutes": 11.2,
+          "isPreview": false,
+          "description": "Design systems career and next steps. Watch “5 Best Design Systems and How to Learn (and Steal) From Them” by Elizabeth Alli - DesignerUp (third-party YouTube embed)."
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import {
   SEEDED_PLACEHOLDER_VIDEO_URL,
   repairSeededContent,
 } from '../services/seedRepair'
+import { seedLessonVideos, seedVideoUrl } from './lessonVideos'
 import categoriesJson from './data/categories.json'
 import coursesJson from './data/courses.json'
 import faqsJson from './data/faqs.json'
@@ -106,22 +107,36 @@ const USER_EMAIL_BY_SEED_INSTRUCTOR: Record<string, string> = {
 function lesson(title: string, isPreview = false) {
   return {
     title,
-    // Seeded lessons all play the same ~10-second placeholder preview clip,
-    // so their duration is that clip's length - not an invented lesson
-    // length. Real durations arrive when an instructor uploads a video.
     durationMinutes: SEEDED_PLACEHOLDER_DURATION_MINUTES,
     isPreview,
     description: `In this lesson we cover ${title.toLowerCase()}. By the end you'll have a working example you can build on.`,
     videoUrl: SEEDED_PLACEHOLDER_VIDEO_URL,
-    resources: [
-      { label: 'Lesson slides', url: '#' },
-      { label: 'Starter code', url: '#' },
-    ],
+    resources: [],
   }
 }
 
-// The same four-module outline the frontend generates for every mock course.
-function curriculumFor(courseId: Types.ObjectId) {
+/**
+ * Subject-specific curriculum with real third-party lesson videos (see
+ * seed/lessonVideos.ts). Courses without curated videos fall back to the
+ * old generic outline with the placeholder clip.
+ */
+function curriculumFor(courseId: Types.ObjectId, slug: string) {
+  const curated = seedLessonVideos[slug]
+  if (curated) {
+    return curated.map((mod, i) => ({
+      courseId,
+      order: i + 1,
+      title: mod.title,
+      lessons: mod.lessons.map((l) => ({
+        title: l.title,
+        durationMinutes: l.durationMinutes,
+        isPreview: l.isPreview,
+        description: l.description,
+        videoUrl: seedVideoUrl(l),
+        resources: [],
+      })),
+    }))
+  }
   const outline = [
     {
       title: 'Introduction & Setup',
@@ -252,7 +267,7 @@ async function seedCourses(instructorIdBySeedId: Map<string, Types.ObjectId>) {
     }
 
     if (!(await Module.exists({ courseId: course._id }))) {
-      await Module.create(curriculumFor(course._id))
+      await Module.create(curriculumFor(course._id, seed.slug))
       await recalcCourseTotals(course._id)
       curricula += 1
     }
@@ -375,7 +390,7 @@ async function seedReviews() {
  * Safe to run against production: seeding inserts only what is missing and
  * never overwrites existing categories, instructors, courses, reviews or site
  * content. The two deliberate exceptions are the seed repairs (legacy
- * wrong-subject quiz questions and placeholder lesson durations, see
+ * wrong-subject quiz questions and placeholder lesson videos, see
  * services/seedRepair.ts) and course figures, which are recomputed from real
  * reviews/enrollments by design. Unlike seed:users, it creates no account
  * with a known password. Assumes the database is already connected.
@@ -397,7 +412,7 @@ export async function seedContent() {
  * against production. Seeding is insert-only, so existing data is never
  * overwritten. On every boot either way (even with seeding disabled, like
  * the course-figures recompute), seeded-data repairs run - legacy
- * wrong-subject quiz questions and placeholder lesson durations - and course
+ * wrong-subject quiz questions and placeholder lesson videos - and course
  * figures are recomputed, which also repairs inflated values left behind by
  * older seed data. Repairs are idempotent and failure-isolated (see
  * services/seedRepair.ts); server.ts also treats a startup-seeding failure

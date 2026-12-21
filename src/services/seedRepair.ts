@@ -4,6 +4,12 @@ import { Module } from '../models/Module'
 import { Quiz, type IQuizQuestion } from '../models/Quiz'
 import coursesJson from '../seed/data/courses.json'
 import quizzesJson from '../seed/data/quizzes.json'
+import {
+  LEGACY_GENERIC_LESSON_TITLES,
+  LEGACY_GENERIC_MODULE_TITLES,
+  seedLessonVideos,
+  seedVideoUrl,
+} from '../seed/lessonVideos'
 import { recalcCourseTotals } from './curriculum'
 
 /**
@@ -18,15 +24,22 @@ import { recalcCourseTotals } from './curriculum'
  *    subject-matched questions per course; quizzes still holding the exact
  *    old seed questions are rewritten in place (same quiz/module/course ids,
  *    title and passing score preserved).
- * 2. Lesson durations: seeded lessons claimed 6-28 minutes but all point at
- *    a ~10-second placeholder preview video. Their durationMinutes is set to
- *    the placeholder's real length and course totals are recomputed.
+ * 2. Lesson videos: seeded lessons all shared a generic outline (identical
+ *    titles in every course) pointing at a ~10-second stock placeholder
+ *    clip. Lessons still carrying that placeholder URL and the generic
+ *    title for their position are upgraded in place to the curated
+ *    subject-specific lesson (real third-party YouTube embed, actual
+ *    duration, credited description; see seed/lessonVideos.ts), generic
+ *    module titles are renamed to match, and course totals recomputed.
+ *    Any placeholder lesson that cannot be matched (e.g. an instructor
+ *    course reusing the stock clip) keeps the placeholder's real duration
+ *    (0.2 minutes) instead of an invented lesson length.
  *
- * Both repairs are idempotent (a second boot changes nothing) and narrowly
+ * All repairs are idempotent (a second boot changes nothing) and narrowly
  * scoped so instructor-edited content is never overwritten: a quiz is only
  * touched when its questions exactly match a legacy seed template, and a
- * lesson only when it still uses the seeded placeholder video URL and has
- * no uploaded video.
+ * lesson only when it still uses the seeded placeholder video URL, has no
+ * uploaded video, and still has the generic seed title for its position.
  */
 
 /** The stock preview video every seeded lesson points at (~10 seconds). */
@@ -161,10 +174,82 @@ async function repairSeededQuizzes(): Promise<number> {
   return repaired
 }
 
+const LEGACY_PLACEHOLDER_RESOURCES = [
+  { label: 'Lesson slides', url: '#' },
+  { label: 'Starter code', url: '#' },
+]
+
 /**
- * Set seeded placeholder lessons to the preview clip's real duration, then
- * recompute lessonCount/durationHours for every seeded course (and any
- * other course whose lessons were repaired) from its current curriculum.
+ * Upgrade untouched seeded lessons (stock placeholder URL + generic title
+ * for their course/module/lesson position, no uploaded video) to the
+ * curated real lesson video for that position. Module titles are renamed
+ * only while they still hold the generic seed title. Lesson subdocument
+ * ids are preserved, so enrollment progress referencing them stays valid.
+ * Returns how many lessons were upgraded; course totals are recomputed by
+ * repairPlaceholderLessonDurations, which runs after this.
+ */
+async function repairPlaceholderLessonVideos(): Promise<number> {
+  const seededCourses = await Course.find(
+    { slug: { $in: Object.keys(seedLessonVideos) } },
+    { _id: 1, slug: 1 },
+  ).lean()
+  if (seededCourses.length === 0) return 0
+  const slugByCourseId = new Map(seededCourses.map((c) => [c._id.toString(), c.slug]))
+
+  const modules = await Module.find({
+    courseId: { $in: seededCourses.map((c) => c._id) },
+  })
+
+  let repaired = 0
+  for (const mod of modules) {
+    const slug = slugByCourseId.get(mod.courseId.toString())
+    const curatedModule = slug ? seedLessonVideos[slug]?.[mod.order - 1] : undefined
+    if (!curatedModule) continue
+
+    let changed = false
+    if (mod.title === LEGACY_GENERIC_MODULE_TITLES[mod.order - 1]) {
+      mod.title = curatedModule.title
+      changed = true
+    }
+    mod.lessons.forEach((lesson, index) => {
+      if (lesson.video) return
+      if (!lesson.videoUrl || !SEEDED_PLACEHOLDER_VIDEO_PATTERN.test(lesson.videoUrl)) {
+        return
+      }
+      // An edited title means an instructor touched this lesson; leave it.
+      if (lesson.title !== LEGACY_GENERIC_LESSON_TITLES[mod.order - 1]?.[index]) return
+      const curated = curatedModule.lessons[index]
+      if (!curated) return
+
+      lesson.title = curated.title
+      lesson.durationMinutes = curated.durationMinutes
+      lesson.isPreview = curated.isPreview
+      lesson.description = curated.description
+      lesson.videoUrl = seedVideoUrl(curated)
+      // Drop the fake '#' resource links the old seed attached.
+      if (
+        lesson.resources.length === LEGACY_PLACEHOLDER_RESOURCES.length &&
+        lesson.resources.every(
+          (r, i) =>
+            r.label === LEGACY_PLACEHOLDER_RESOURCES[i].label &&
+            r.url === LEGACY_PLACEHOLDER_RESOURCES[i].url,
+        )
+      ) {
+        lesson.resources = []
+      }
+      repaired += 1
+      changed = true
+    })
+    if (changed) await mod.save()
+  }
+  return repaired
+}
+
+/**
+ * Set any remaining seeded placeholder lessons to the preview clip's real
+ * duration, then recompute lessonCount/durationHours for every seeded
+ * course (and any other course whose lessons were repaired) from its
+ * current curriculum.
  */
 async function repairPlaceholderLessonDurations(): Promise<{
   lessonsRepaired: number
@@ -215,17 +300,21 @@ async function repairPlaceholderLessonDurations(): Promise<{
 
 export interface SeedRepairResult {
   quizzesRepaired: number
+  videoLessonsRepaired: number
   lessonsRepaired: number
   coursesRecalculated: number
 }
 
 /**
- * Run both repairs. Each half is isolated: a failure is logged and reported
- * as zero repairs for that half instead of taking the API down or blocking
- * the other repair.
+ * Run all repairs. Each part is isolated: a failure is logged and reported
+ * as zero repairs for that part instead of taking the API down or blocking
+ * the other repairs. Video repair runs before the duration repair so
+ * upgraded lessons keep their real durations; the duration repair then
+ * recomputes course totals for every seeded course.
  */
 export async function repairSeededContent(): Promise<SeedRepairResult> {
   let quizzesRepaired = 0
+  let videoLessonsRepaired = 0
   let lessonsRepaired = 0
   let coursesRecalculated = 0
 
@@ -233,6 +322,12 @@ export async function repairSeededContent(): Promise<SeedRepairResult> {
     quizzesRepaired = await repairSeededQuizzes()
   } catch (err) {
     console.error('Seed repair: quiz repair failed (continuing):', err)
+  }
+
+  try {
+    videoLessonsRepaired = await repairPlaceholderLessonVideos()
+  } catch (err) {
+    console.error('Seed repair: lesson video repair failed (continuing):', err)
   }
 
   try {
@@ -244,8 +339,9 @@ export async function repairSeededContent(): Promise<SeedRepairResult> {
 
   console.log(
     `Seed repair: ${quizzesRepaired} legacy quiz(zes) rewritten, ` +
+      `${videoLessonsRepaired} placeholder lesson(s) upgraded to real videos, ` +
       `${lessonsRepaired} placeholder lesson duration(s) corrected, ` +
       `totals recomputed for ${coursesRecalculated} course(s)`,
   )
-  return { quizzesRepaired, lessonsRepaired, coursesRecalculated }
+  return { quizzesRepaired, videoLessonsRepaired, lessonsRepaired, coursesRecalculated }
 }
