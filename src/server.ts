@@ -1,10 +1,19 @@
 import { createApp } from './app'
 import { connectDB, disconnectDB } from './config/db'
 import { env } from './config/env'
+import { ensureSeededContentOnStartup } from './seed/content'
 import { isVideoConfigured } from './services/cloudinary'
 
 async function main() {
   await connectDB()
+
+  // Populate reviews/site content on first boot and repair course figures.
+  // A seeding failure must not take the API down, so log and continue.
+  try {
+    await ensureSeededContentOnStartup(env.SEED_CONTENT_ON_START)
+  } catch (err) {
+    console.error('Startup content seeding failed (continuing):', err)
+  }
 
   const app = createApp()
   const server = app.listen(env.PORT, () => {

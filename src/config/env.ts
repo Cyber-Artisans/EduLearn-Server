@@ -14,6 +14,12 @@ const envSchema = z.object({
   CLIENT_URL: z.string().min(1).default('http://localhost:5173'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN_DAYS: z.coerce.number().int().positive().default(7),
+  // Seed missing site content/reviews on startup (insert-only).
+  // Set to "false" to disable; course figures are still recomputed.
+  SEED_CONTENT_ON_START: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((v) => v === 'true'),
   // Optional: without these the site works, but video uploads are switched off.
   CLOUDINARY_CLOUD_NAME: optionalText,
   CLOUDINARY_API_KEY: optionalText,

@@ -11,6 +11,7 @@ import { Quiz } from '../models/Quiz'
 import { Review } from '../models/Review'
 import { SiteContent } from '../models/SiteContent'
 import { User } from '../models/User'
+import { recomputeAllCourseFigures } from '../services/courseFigures'
 import { recalcCourseTotals } from '../services/curriculum'
 import { recomputeCourseRating } from '../services/reviews'
 import categoriesJson from './data/categories.json'
@@ -227,9 +228,12 @@ async function seedCourses(instructorIdBySeedId: Map<string, Types.ObjectId>) {
         categoryId: seed.categoryId,
         categoryName: seed.categoryName,
         level: seed.level,
-        rating: seed.rating,
-        ratingCount: seed.ratingCount,
-        students: seed.students,
+        // Figures start at zero and are recomputed from real reviews and
+        // enrollments; the rating/students values in courses.json are old
+        // marketing numbers and must never be displayed as real counts.
+        rating: 0,
+        ratingCount: 0,
+        students: 0,
         price: seed.price,
         isFree: seed.isFree,
         tags: seed.tags,
@@ -363,20 +367,63 @@ async function seedReviews() {
 /**
  * Safe to run against production: every step inserts only what is missing and
  * never overwrites existing categories, instructors, courses, reviews or site
- * content (course rating/ratingCount are recomputed from reviews, by design).
- * Unlike seed:users, it creates no account with a known password.
+ * content (course figures are recomputed from real reviews/enrollments, by
+ * design). Unlike seed:users, it creates no account with a known password.
+ * Assumes the database is already connected.
  */
-async function main() {
-  await connectDB()
+export async function seedContent() {
   await seedCategories()
   const instructorIds = await seedInstructors()
   await seedCourses(instructorIds)
   await seedSiteContent()
   await seedReviews()
+  const courses = await recomputeAllCourseFigures()
+  console.log(`Course figures recomputed from enrollments/reviews for ${courses} courses`)
+}
+
+/**
+ * Startup hook: if site content or reviews have never been seeded, seed them
+ * now so a fresh deploy populates itself without anyone running a script
+ * against production. Insert-only, so existing data is never overwritten.
+ * Course figures are recomputed on every boot either way, which also repairs
+ * inflated values left behind by older seed data.
+ */
+export async function ensureSeededContentOnStartup(seedEnabled: boolean) {
+  if (!seedEnabled) {
+    console.log('Startup content seeding disabled (SEED_CONTENT_ON_START=false)')
+  } else {
+    const [siteContentCount, reviewCount] = await Promise.all([
+      SiteContent.countDocuments(),
+      Review.countDocuments(),
+    ])
+    if (siteContentCount === 0 || reviewCount === 0) {
+      console.log(
+        `Seeding missing site content/reviews on startup (siteContent=${siteContentCount}, reviews=${reviewCount})...`,
+      )
+      await seedContent()
+      console.log('Startup content seeding complete')
+      return
+    }
+    console.log('Site content and reviews already seeded; skipping startup seeding')
+  }
+
+  const courses = await recomputeAllCourseFigures()
+  console.log(`Course figures recomputed from enrollments/reviews for ${courses} courses`)
+}
+
+async function main() {
+  await connectDB()
+  await seedContent()
   await disconnectDB()
 }
 
-main().catch((err) => {
-  console.error('Seeding failed:', err)
-  process.exit(1)
-})
+// Only run as a script (`npm run seed:content`), not when imported by server.ts.
+const isDirectRun =
+  process.argv[1] !== undefined && /seed[/\\]content\.(ts|js)$/.test(process.argv[1])
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error('Seeding failed:', err)
+    process.exit(1)
+  })
+}

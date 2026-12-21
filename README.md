@@ -119,7 +119,7 @@ All quiz routes require authentication.
 | --- | --- | --- | --- |
 | GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses (limit clamped to 1–12) |
 | GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, reviews |
-| GET | `/api/content` | Public | Site content: `team` members and `faqs` (empty arrays until seeded) |
+| GET | `/api/content` | Public | Site content: `team` members and `faqs` (seeded automatically on startup) |
 
 ## Local setup
 
@@ -152,6 +152,7 @@ Copy `.env.example` to `.env` and set your own values. Never commit a real `.env
 | `CLIENT_URL` | Optional (default `http://localhost:5173`) | Frontend origin(s) allowed by CORS; separate several with commas |
 | `JWT_SECRET` | **Required** (min. 32 characters) | Secret used to sign login tokens. Generate one with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `JWT_EXPIRES_IN_DAYS` | Optional (default `7`) | How long login tokens stay valid |
+| `SEED_CONTENT_ON_START` | Optional (default `true`) | Seed missing site content/reviews on startup (insert-only); set to `false` to disable |
 | `CLOUDINARY_CLOUD_NAME` | Optional | Cloudinary cloud name for lesson video uploads |
 | `CLOUDINARY_API_KEY` | Optional | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Optional | Cloudinary API secret |
@@ -172,13 +173,9 @@ Without the three `CLOUDINARY_*` variables the API works normally, but lesson vi
 
 Seeding populates the database so the frontend has something to show. `seed:users` creates demo accounts with a known password and refuses to run in production — development only.
 
-`seed:content` is insert-only and idempotent, so it is safe to run against the production database: it adds only what is missing (categories, instructors, courses, curricula, quizzes, reviews, team, FAQs) and never overwrites existing records, except that each seeded course's `rating`/`ratingCount` are recomputed from its actual reviews. The reviewer accounts it creates (`reviewer1@edulearn.dev`, …) have random, unknown passwords and cannot be logged into. To seed production, run it locally with the production connection string in `.env`:
+`seed:content` is insert-only and idempotent, so it is safe to run against the production database: it adds only what is missing (categories, instructors, courses, curricula, quizzes, reviews, team, FAQs) and never overwrites existing records. The reviewer accounts it creates (`reviewer1@edulearn.dev`, …) have random, unknown passwords and cannot be logged into. Re-running it creates no duplicates.
 
-```bash
-NODE_ENV=production npm run seed:content
-```
-
-Re-running it creates no duplicates.
+You normally don't need to run it manually: on startup the server seeds site content and reviews automatically if those collections are empty (disable with `SEED_CONTENT_ON_START=false`), so a fresh deploy populates itself. On every boot it also recomputes each course's `students`, `rating`, and `ratingCount` from the real enrollment and review documents, so displayed figures are never inflated seed numbers.
 
 ## Deployment
 
