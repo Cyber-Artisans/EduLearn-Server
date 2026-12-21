@@ -3,7 +3,7 @@ import { currentUser } from '../middleware/auth'
 import { Course, type CourseDoc } from '../models/Course'
 import { Enrollment } from '../models/Enrollment'
 import { Review, toPublicReview } from '../models/Review'
-import type { IUser } from '../models/User'
+import { User, type IUser } from '../models/User'
 import { recomputeCourseRating, roundRating } from '../services/reviews'
 import { ApiError } from '../utils/ApiError'
 import { isObjectId } from '../utils/ids'
@@ -71,30 +71,119 @@ export const upsertCourseReview: RequestHandler = async (req, res) => {
   })
 }
 
-/** GET /api/reviews/featured?limit=6 — public, best reviews across all courses. */
+/** Case/whitespace-insensitive key for comparing review text and names. */
+function normalizeForDedupe(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+/**
+ * GET /api/reviews/featured?limit=6 — public, best reviews across all courses.
+ *
+ * Seeded reviews reuse a handful of text templates and reviewer accounts
+ * across courses, so a plain top-`limit` query shows the same words (and
+ * names) several times on the homepage. Instead, scan a larger candidate
+ * pool in best-first order and pick reviews whose body, title, and reviewer
+ * name are all distinct, backfilling from further down the pool to reach
+ * `limit`. If distinct names run out before distinct texts do, a second pass
+ * allows a repeated name rather than a repeated text; a body is never shown
+ * twice, so fewer than `limit` reviews are returned when the data has fewer
+ * distinct texts than that.
+ */
 export const listFeaturedReviews: RequestHandler = async (req, res) => {
   const requested = Number(req.query.limit)
   const limit = Number.isFinite(requested)
     ? Math.min(12, Math.max(1, Math.trunc(requested)))
     : 6
 
-  const reviews = await Review.find()
+  // Enough headroom to backfill past duplicated seed templates without
+  // scanning an unbounded collection on every homepage load.
+  const poolSize = Math.min(500, Math.max(limit * 30, 120))
+  const candidates = await Review.find()
     .sort({ rating: -1, helpfulCount: -1, createdAt: -1 })
-    .limit(limit)
-    .populate<{ userId: Author }>('userId', 'name avatar email')
-    .populate<{ courseId: { title: string; slug: string } }>('courseId', 'title slug')
+    .limit(poolSize)
+    .lean()
+
+  // Look authors/courses up manually (instead of populate) so a deleted
+  // author/course does not erase the review's userId/courseId.
+  const [authors, courses] = await Promise.all([
+    User.find(
+      { _id: { $in: [...new Set(candidates.map((r) => r.userId.toString()))] } },
+      { name: 1, avatar: 1, email: 1 },
+    ).lean(),
+    Course.find(
+      { _id: { $in: [...new Set(candidates.map((r) => r.courseId.toString()))] } },
+      { title: 1, slug: 1 },
+    ).lean(),
+  ])
+  const authorById = new Map(authors.map((a) => [a._id.toString(), a]))
+  const courseById = new Map(courses.map((c) => [c._id.toString(), c]))
+
+  type Candidate = (typeof candidates)[number] & {
+    author?: Author
+    course: { title: string; slug: string }
+    bodyKey: string
+    titleKey: string
+    nameKey: string
+  }
+  const pool: Candidate[] = []
+  for (const review of candidates) {
+    const course = courseById.get(review.courseId.toString())
+    // Skip reviews whose course has been deleted.
+    if (!course) continue
+    const author = authorById.get(review.userId.toString())
+    pool.push({
+      ...review,
+      author,
+      course,
+      bodyKey: normalizeForDedupe(review.body),
+      titleKey: normalizeForDedupe(review.title),
+      nameKey: normalizeForDedupe(author?.name ?? 'EduLearn student'),
+    })
+  }
+
+  const selected: Candidate[] = []
+  const selectedIds = new Set<string>()
+  const seenBodies = new Set<string>()
+  const seenTitles = new Set<string>()
+  const seenNames = new Set<string>()
+
+  const take = (candidate: Candidate) => {
+    selected.push(candidate)
+    selectedIds.add(candidate._id.toString())
+    seenBodies.add(candidate.bodyKey)
+    seenTitles.add(candidate.titleKey)
+    seenNames.add(candidate.nameKey)
+  }
+
+  // Pass 1: distinct body, title, and reviewer name.
+  for (const candidate of pool) {
+    if (selected.length >= limit) break
+    if (
+      seenBodies.has(candidate.bodyKey) ||
+      seenTitles.has(candidate.titleKey) ||
+      seenNames.has(candidate.nameKey)
+    ) {
+      continue
+    }
+    take(candidate)
+  }
+  // Pass 2 (only if names/titles ran out first): distinct body still required.
+  for (const candidate of pool) {
+    if (selected.length >= limit) break
+    if (selectedIds.has(candidate._id.toString()) || seenBodies.has(candidate.bodyKey)) {
+      continue
+    }
+    take(candidate)
+  }
 
   res.json({
     success: true,
     data: {
-      reviews: reviews
-        // Skip reviews whose course has been deleted.
-        .filter((r) => r.courseId && typeof r.courseId === 'object' && 'title' in r.courseId)
-        .map((r) => ({
-          ...toPublicReview(r, r.userId, String((r.courseId as unknown as { _id: unknown })._id)),
-          courseTitle: r.courseId.title,
-          courseSlug: r.courseId.slug,
-        })),
+      reviews: selected.map((r) => ({
+        ...toPublicReview({ ...r, id: r._id.toString() }, r.author ?? null),
+        courseTitle: r.course.title,
+        courseSlug: r.course.slug,
+      })),
     },
   })
 }

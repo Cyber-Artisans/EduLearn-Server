@@ -264,7 +264,9 @@ export const saveCourseModules: RequestHandler = async (req, res) => {
       return {
         ...(previous && { _id: previous._id }),
         title: l.title,
-        durationMinutes: Math.round(l.durationMinutes),
+        // Keep fractional minutes (seeded placeholder previews are 0.2 min);
+        // rounding to whole minutes would silently zero them on save.
+        durationMinutes: Math.round(l.durationMinutes * 100) / 100,
         isPreview: l.isPreview,
         description: l.description,
         videoUrl: previous?.videoUrl,

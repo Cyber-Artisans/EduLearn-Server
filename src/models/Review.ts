@@ -36,17 +36,40 @@ export type ReviewDoc = HydratedDocument<IReview>
 type ReviewLike = Pick<IReview, 'rating' | 'title' | 'body' | 'helpfulCount' | 'createdAt'> & {
   id?: string
   courseId: { toString(): string }
+  /**
+   * The reviewer id: an ObjectId on an unpopulated review, or the populated
+   * author document (whose `_id` is the id). Optional so lean/plain review
+   * objects can pass the id through `author` instead.
+   */
+  userId?: string | { toString(): string; _id?: { toString(): string } } | null
+}
+
+type ReviewAuthor = Pick<IUser, 'name' | 'avatar' | 'email'> & {
+  _id?: { toString(): string }
+  id?: string
+}
+
+function reviewerId(review: ReviewLike, author?: ReviewAuthor | null): string {
+  const raw = review.userId
+  if (typeof raw === 'string') return raw
+  // A populated author document stringifies to the whole document, not its id.
+  if (raw?._id) return raw._id.toString()
+  if (raw) return raw.toString()
+  if (author?._id) return author._id.toString()
+  return author?.id ?? ''
 }
 
 export function toPublicReview(
   review: ReviewLike,
-  author?: Pick<IUser, 'name' | 'avatar' | 'email'> | null,
+  author?: ReviewAuthor | null,
   /** Pass when courseId is populated, so the id is used instead of the document. */
   courseIdOverride?: string,
 ) {
   return {
     id: review.id as string,
     courseId: courseIdOverride ?? review.courseId.toString(),
+    // Lets the frontend recognise the signed-in student's own review.
+    userId: reviewerId(review, author),
     userName: author?.name ?? 'EduLearn student',
     userAvatar: author?.avatar || (author ? defaultAvatar(author.email) : ''),
     rating: review.rating,

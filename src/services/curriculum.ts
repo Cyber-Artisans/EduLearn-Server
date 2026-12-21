@@ -40,6 +40,12 @@ export async function recalcCourseTotals(courseId: Types.ObjectId): Promise<void
   }
   await Course.updateOne(
     { _id: courseId },
-    { lessonCount, durationHours: Math.round((minutes / 60) * 10) / 10 },
+    {
+      lessonCount,
+      // Two decimals, not one: seeded placeholder previews total only a few
+      // minutes (12 lessons x 0.2 min = 0.04 h), which one-decimal rounding
+      // would report as 0 hours and contradict the lesson durations.
+      durationHours: Math.round((minutes / 60) * 100) / 100,
+    },
   )
 }

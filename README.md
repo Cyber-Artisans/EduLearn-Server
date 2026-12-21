@@ -117,7 +117,7 @@ All quiz routes require authentication.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses (limit clamped to 1–12) |
+| GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses, deduplicated by text and reviewer name (limit clamped to 1–12) |
 | GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, lessons available, reviews |
 | GET | `/api/content` | Public | Site content: `team` members and `faqs` (seeded automatically on startup) |
 
@@ -173,9 +173,9 @@ Without the three `CLOUDINARY_*` variables the API works normally, but lesson vi
 
 Seeding populates the database so the frontend has something to show. `seed:users` creates demo accounts with a known password and refuses to run in production — development only.
 
-`seed:content` is insert-only and idempotent, so it is safe to run against the production database: it adds only what is missing (categories, instructors, courses, curricula, quizzes, reviews, team, FAQs) and never overwrites existing records. The reviewer accounts it creates (`reviewer1@edulearn.dev`, …) have random, unknown passwords and cannot be logged into. Re-running it creates no duplicates.
+`seed:content` is insert-only and idempotent, so it is safe to run against the production database: it adds only what is missing (categories, instructors, courses, curricula, quizzes, reviews, team, FAQs) and never overwrites existing records — with two narrow exceptions, the seeded-data repairs described below. The reviewer accounts it creates (`reviewer1@edulearn.dev`, …) have random, unknown passwords and cannot be logged into. Re-running it creates no duplicates.
 
-You normally don't need to run it manually: on startup the server seeds site content and reviews automatically if those collections are empty (disable with `SEED_CONTENT_ON_START=false`), so a fresh deploy populates itself. On every boot it also recomputes each course's `students`, `rating`, and `ratingCount` from the real enrollment and review documents, so displayed figures are never inflated seed numbers.
+You normally don't need to run it manually: on startup the server seeds site content and reviews automatically if those collections are empty (disable with `SEED_CONTENT_ON_START=false`), so a fresh deploy populates itself. On every boot it also recomputes each course's `students`, `rating`, and `ratingCount` from the real enrollment and review documents, so displayed figures are never inflated seed numbers. It likewise repairs two pieces of wrong seeded data in place: module quizzes still holding the old per-category seed questions (which asked e.g. React questions in the JavaScript course) are rewritten with subject-matched questions, and seeded lessons pointing at the ~10-second placeholder preview video get that clip's real duration (0.2 minutes) with course totals recomputed. Both repairs are idempotent, only touch exact legacy seed data (never instructor-edited quizzes or uploaded videos), and a repair failure is logged without stopping the API.
 
 ## Deployment
 

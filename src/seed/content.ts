@@ -14,6 +14,11 @@ import { User } from '../models/User'
 import { recomputeAllCourseFigures } from '../services/courseFigures'
 import { recalcCourseTotals } from '../services/curriculum'
 import { recomputeCourseRating } from '../services/reviews'
+import {
+  SEEDED_PLACEHOLDER_DURATION_MINUTES,
+  SEEDED_PLACEHOLDER_VIDEO_URL,
+  repairSeededContent,
+} from '../services/seedRepair'
 import categoriesJson from './data/categories.json'
 import coursesJson from './data/courses.json'
 import faqsJson from './data/faqs.json'
@@ -98,15 +103,16 @@ const USER_EMAIL_BY_SEED_INSTRUCTOR: Record<string, string> = {
   'i-001': 'instructor@edulearn.dev',
 }
 
-const PLACEHOLDER_VIDEO = 'https://www.w3schools.com/html/mov_bbb.mp4'
-
-function lesson(title: string, durationMinutes: number, isPreview = false) {
+function lesson(title: string, isPreview = false) {
   return {
     title,
-    durationMinutes,
+    // Seeded lessons all play the same ~10-second placeholder preview clip,
+    // so their duration is that clip's length - not an invented lesson
+    // length. Real durations arrive when an instructor uploads a video.
+    durationMinutes: SEEDED_PLACEHOLDER_DURATION_MINUTES,
     isPreview,
     description: `In this lesson we cover ${title.toLowerCase()}. By the end you'll have a working example you can build on.`,
-    videoUrl: PLACEHOLDER_VIDEO,
+    videoUrl: SEEDED_PLACEHOLDER_VIDEO_URL,
     resources: [
       { label: 'Lesson slides', url: '#' },
       { label: 'Starter code', url: '#' },
@@ -120,31 +126,31 @@ function curriculumFor(courseId: Types.ObjectId) {
     {
       title: 'Introduction & Setup',
       lessons: [
-        lesson('Welcome and course overview', 6, true),
-        lesson('Installing the tools', 9, true),
-        lesson('Your first project', 14),
+        lesson('Welcome and course overview', true),
+        lesson('Installing the tools', true),
+        lesson('Your first project'),
       ],
     },
     {
       title: 'Core Fundamentals',
       lessons: [
-        lesson('Core concepts explained', 18),
-        lesson('Hands-on practice', 22),
-        lesson('Common pitfalls', 12),
-        lesson('Mini project', 26),
+        lesson('Core concepts explained'),
+        lesson('Hands-on practice'),
+        lesson('Common pitfalls'),
+        lesson('Mini project'),
       ],
     },
     {
       title: 'Advanced Patterns',
       lessons: [
-        lesson('Advanced techniques', 24),
-        lesson('Performance and scaling', 19),
-        lesson('Real-world case study', 28),
+        lesson('Advanced techniques'),
+        lesson('Performance and scaling'),
+        lesson('Real-world case study'),
       ],
     },
     {
       title: 'Wrap-up & Next Steps',
-      lessons: [lesson('Putting it all together', 16), lesson('Where to go from here', 10)],
+      lessons: [lesson('Putting it all together'), lesson('Where to go from here')],
     },
   ]
   return outline.map((m, i) => ({ courseId, order: i + 1, ...m }))
@@ -366,11 +372,13 @@ async function seedReviews() {
 }
 
 /**
- * Safe to run against production: every step inserts only what is missing and
+ * Safe to run against production: seeding inserts only what is missing and
  * never overwrites existing categories, instructors, courses, reviews or site
- * content (course figures are recomputed from real reviews/enrollments, by
- * design). Unlike seed:users, it creates no account with a known password.
- * Assumes the database is already connected.
+ * content. The two deliberate exceptions are the seed repairs (legacy
+ * wrong-subject quiz questions and placeholder lesson durations, see
+ * services/seedRepair.ts) and course figures, which are recomputed from real
+ * reviews/enrollments by design. Unlike seed:users, it creates no account
+ * with a known password. Assumes the database is already connected.
  */
 export async function seedContent() {
   await seedCategories()
@@ -378,6 +386,7 @@ export async function seedContent() {
   await seedCourses(instructorIds)
   await seedSiteContent()
   await seedReviews()
+  await repairSeededContent()
   const courses = await recomputeAllCourseFigures()
   console.log(`Course figures recomputed from enrollments/reviews for ${courses} courses`)
 }
@@ -385,9 +394,14 @@ export async function seedContent() {
 /**
  * Startup hook: if site content or reviews have never been seeded, seed them
  * now so a fresh deploy populates itself without anyone running a script
- * against production. Insert-only, so existing data is never overwritten.
- * Course figures are recomputed on every boot either way, which also repairs
- * inflated values left behind by older seed data.
+ * against production. Seeding is insert-only, so existing data is never
+ * overwritten. On every boot either way (even with seeding disabled, like
+ * the course-figures recompute), seeded-data repairs run - legacy
+ * wrong-subject quiz questions and placeholder lesson durations - and course
+ * figures are recomputed, which also repairs inflated values left behind by
+ * older seed data. Repairs are idempotent and failure-isolated (see
+ * services/seedRepair.ts); server.ts also treats a startup-seeding failure
+ * as non-fatal.
  */
 export async function ensureSeededContentOnStartup(seedEnabled: boolean) {
   if (!seedEnabled) {
@@ -401,6 +415,7 @@ export async function ensureSeededContentOnStartup(seedEnabled: boolean) {
       console.log(
         `Seeding missing site content/reviews on startup (siteContent=${siteContentCount}, reviews=${reviewCount})...`,
       )
+      // seedContent() also runs the seed repairs and figure recompute.
       await seedContent()
       console.log('Startup content seeding complete')
       return
@@ -408,6 +423,7 @@ export async function ensureSeededContentOnStartup(seedEnabled: boolean) {
     console.log('Site content and reviews already seeded; skipping startup seeding')
   }
 
+  await repairSeededContent()
   const courses = await recomputeAllCourseFigures()
   console.log(`Course figures recomputed from enrollments/reviews for ${courses} courses`)
 }
