@@ -12,11 +12,6 @@ export const authLimiter = rateLimit({
     message: 'Too many attempts. Please try again in a few minutes.',
   },
 })
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> origin/Branch-Irfan
 
 /** Limits the public certificate check, so codes can't be brute-forced. */
 export const verifyLimiter = rateLimit({
@@ -29,7 +24,3 @@ export const verifyLimiter = rateLimit({
     message: 'Too many checks. Please try again in a few minutes.',
   },
 })
-<<<<<<< HEAD
->>>>>>> origin/Branch-Rafew
-=======
->>>>>>> origin/Branch-Irfan

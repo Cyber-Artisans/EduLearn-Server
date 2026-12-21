@@ -25,11 +25,6 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
   next()
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> origin/Branch-Irfan
 /**
  * For public pages that show more to logged-in users (e.g. a course's lessons).
  * A missing, invalid or expired token simply means "guest" - it never fails the request.
@@ -47,10 +42,6 @@ export const optionalAuthenticate: RequestHandler = async (req, _res, next) => {
   next()
 }
 
-<<<<<<< HEAD
->>>>>>> origin/Branch-Rafew
-=======
->>>>>>> origin/Branch-Irfan
 /** Use after `authenticate`: allows only the listed roles. */
 export function requireRole(...roles: Role[]): RequestHandler {
   return (req, _res, next) => {
