@@ -58,8 +58,8 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/api/instructors` | Public | List instructors |
-| GET | `/api/instructors/:id` | Public | Instructor profile |
+| GET | `/api/instructors` | Public | Instructors with at least one published course, with real aggregates (published course count, students, rating + review count) |
+| GET | `/api/instructors/:id` | Public | Instructor profile plus their published courses (404 until they publish one) |
 
 ### Courses — `/api/courses`
 
@@ -72,7 +72,7 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 | POST | `/api/courses` | Instructor | Create a course — always starts as a **draft** |
 | PATCH | `/api/courses/:id` | Instructor / admin | Update a course; send `{ "status": "published" }` to publish (requires at least one lesson, else 400) or `{ "status": "draft" }` to unpublish |
 | DELETE | `/api/courses/:id` | Instructor / admin | Delete a course |
-| PUT | `/api/courses/:id/modules` | Instructor / admin | Save the module/lesson structure |
+| PUT | `/api/courses/:id/modules` | Instructor / admin | Save the module/lesson structure (each lesson may carry a `videoUrl`: an https YouTube/Vimeo link or direct MP4/WebM link, `''` clears it, absent keeps it; plus `description` and `isPreview`) |
 | GET | `/api/courses/:idOrSlug/reviews` | Public | Course reviews plus `{ average, count }` summary |
 | POST | `/api/courses/:idOrSlug/reviews` | Authenticated, enrolled | Create or update own review (recomputes course rating) |
 | POST | `/api/courses/:courseId/lessons/:lessonId/video/upload-signature` | Instructor / admin | Get a signed Cloudinary upload signature |
@@ -96,7 +96,22 @@ hides a course from the public again but does not revoke existing enrollments �
 enrolled students keep player and quiz access. Removing every lesson from a
 published course automatically returns it to draft. Seeded and pre-existing
 courses are published (a missing `status` on an old document is repaired to
-`published` on startup).
+`published` on startup). The same published-only rule drives the public
+instructor directory: `/api/instructors` and `/api/instructors/:id` only
+include instructors with at least one published course, and their counts,
+student totals, and ratings aggregate published courses only.
+
+#### Lesson videos
+
+A lesson's video comes from one of two slots. An instructor can upload a
+file (signed direct-to-Cloudinary upload, MP4/WebM) or paste an external
+link in the builder — an https YouTube or Vimeo URL, or a direct https
+MP4/WebM link; anything else is rejected with a 400. The uploaded file takes
+priority when both exist. Module responses report `videoSource`
+(`upload`/`external`) and, to viewers allowed to watch, `externalVideoUrl`
+(the pasted link, for the builder's edit field) alongside the playback
+`videoUrl`; links are never revealed to viewers who may not watch the lesson
+(owner, enrolled students, and anyone for free-preview lessons).
 
 ### Enrollments — `/api/enrollments`
 

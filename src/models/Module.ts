@@ -117,6 +117,19 @@ export function toPublicModule(
         isPreview: lesson.isPreview,
         description: lesson.description,
         hasVideo: Boolean(lesson.video || lesson.videoUrl),
+        // Which slot provides the video, so the builder can tell an uploaded
+        // file (whose playback link is signed and must never be saved back)
+        // apart from a pasted external link it may edit.
+        ...(lesson.video
+          ? { videoSource: 'upload' as const }
+          : lesson.videoUrl
+            ? { videoSource: 'external' as const }
+            : {}),
+        // The pasted link itself, for the builder's edit field. Same access
+        // gate as playback: only people who may watch the lesson see it.
+        ...(allowed && lesson.videoUrl
+          ? { externalVideoUrl: lesson.videoUrl }
+          : {}),
         ...(lesson.video?.durationSeconds
           ? { videoDurationSeconds: lesson.video.durationSeconds }
           : {}),

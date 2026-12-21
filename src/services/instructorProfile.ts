@@ -68,6 +68,7 @@ export async function loadInstructorStats(): Promise<Map<string, InstructorStats
           row.ratingCount > 0
             ? Math.round((row.weightedRating / row.ratingCount) * 10) / 10
             : 0,
+        ratingCount: row.ratingCount,
       },
     ]),
   )

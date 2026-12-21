@@ -39,12 +39,13 @@ export interface InstructorStats {
   courseCount: number
   studentCount: number
   rating: number
+  ratingCount: number
 }
 
 /** The instructor shape the frontend expects (matches src/types/instructor.ts). */
 export function toPublicInstructor(
   doc: InstructorDoc,
-  stats: InstructorStats = { courseCount: 0, studentCount: 0, rating: 0 },
+  stats: InstructorStats = { courseCount: 0, studentCount: 0, rating: 0, ratingCount: 0 },
 ) {
   return {
     id: doc.id as string,
@@ -55,6 +56,7 @@ export function toPublicInstructor(
     courseCount: stats.courseCount,
     studentCount: stats.studentCount,
     rating: stats.rating,
+    ratingCount: stats.ratingCount,
     ...(doc.socials.length > 0 && {
       socials: doc.socials.map((s) => ({ label: s.label, url: s.url })),
     }),

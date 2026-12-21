@@ -260,7 +260,8 @@ export const getCourseModules: RequestHandler = async (req, res) => {
 /**
  * Saves the whole curriculum. Modules and lessons that arrive with an existing id keep
  * that id (so progress and quizzes stay linked); new ones get fresh ids; anything left
- * out is removed. Video links are managed separately and survive these edits.
+ * out is removed. Uploaded videos are managed separately and survive these edits;
+ * pasted video links (lesson.videoUrl) are saved with the curriculum.
  */
 export const saveCourseModules: RequestHandler = async (req, res) => {
   const course = await findManageableCourse(req)
@@ -298,7 +299,9 @@ export const saveCourseModules: RequestHandler = async (req, res) => {
         durationMinutes: Math.round(l.durationMinutes * 100) / 100,
         isPreview: l.isPreview,
         description: l.description,
-        videoUrl: previous?.videoUrl,
+        // Absent videoUrl (older clients) keeps the saved link; '' clears it.
+        videoUrl:
+          l.videoUrl === undefined ? previous?.videoUrl : l.videoUrl || undefined,
         // Videos are managed by their own endpoints and must survive curriculum edits.
         video: previous?.video,
         resources: l.resources,

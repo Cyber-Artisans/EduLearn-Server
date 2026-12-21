@@ -1,5 +1,9 @@
 import { z } from 'zod'
 import { LEVELS, type Level } from '../models/Course'
+import {
+  isValidLessonVideoUrl,
+  LESSON_VIDEO_URL_MESSAGE,
+} from '../utils/videoUrl'
 
 // --- Course fields (same rules as the frontend course form) ---
 const title = z
@@ -106,6 +110,16 @@ const lessonInput = z.object({
   durationMinutes: z.number().min(0).max(600).default(0),
   isPreview: z.boolean().default(false),
   description: z.string().trim().max(2000).default(''),
+  // Optional pasted video link (YouTube/Vimeo/direct MP4/WebM). Absent means
+  // "leave the saved link alone" (older clients); '' clears it.
+  videoUrl: z
+    .string()
+    .trim()
+    .max(2048)
+    .refine((v) => v === '' || isValidLessonVideoUrl(v), {
+      message: LESSON_VIDEO_URL_MESSAGE,
+    })
+    .optional(),
   resources: z.array(resource).max(10).default([]),
 })
 
