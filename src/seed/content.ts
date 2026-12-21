@@ -404,6 +404,18 @@ export async function seedContent() {
  * as non-fatal.
  */
 export async function ensureSeededContentOnStartup(seedEnabled: boolean) {
+  // Migration safety: courses created before the draft/published field
+  // existed were public, so a missing status means published. (New
+  // instructor courses are always created as drafts explicitly.)
+  const migrated = await Course.updateMany(
+    { status: { $exists: false } },
+    { status: 'published' },
+  )
+  if (migrated.modifiedCount > 0) {
+    console.log(
+      `Marked ${migrated.modifiedCount} legacy course(s) without a status as published`,
+    )
+  }
   if (!seedEnabled) {
     console.log('Startup content seeding disabled (SEED_CONTENT_ON_START=false)')
   } else {

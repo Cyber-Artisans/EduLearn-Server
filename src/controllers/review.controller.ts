@@ -4,6 +4,7 @@ import { Course, type CourseDoc } from '../models/Course'
 import { Enrollment } from '../models/Enrollment'
 import { Review, toPublicReview } from '../models/Review'
 import { User, type IUser } from '../models/User'
+import { isCourseOwner } from '../services/curriculum'
 import { recomputeCourseRating, roundRating } from '../services/reviews'
 import { ApiError } from '../utils/ApiError'
 import { isObjectId } from '../utils/ids'
@@ -19,9 +20,13 @@ async function findCourse(idOrSlug: string): Promise<CourseDoc> {
   return course
 }
 
-/** GET /api/courses/:idOrSlug/reviews — public. */
+/** GET /api/courses/:idOrSlug/reviews — public for published courses. */
 export const listCourseReviews: RequestHandler = async (req, res) => {
   const course = await findCourse(String(req.params.idOrSlug))
+  // Draft reviews are private to the owner, like the draft course itself.
+  if (course.status !== 'published' && !isCourseOwner(req.user, course)) {
+    throw new ApiError(404, 'Course not found.')
+  }
 
   const reviews = await Review.find({ courseId: course._id })
     .sort({ helpfulCount: -1, createdAt: -1 })
@@ -49,6 +54,9 @@ export const upsertCourseReview: RequestHandler = async (req, res) => {
   const user = currentUser(req)
   const course = await findCourse(String(req.params.idOrSlug))
 
+  if (course.status !== 'published') {
+    throw new ApiError(403, 'This course is not published, so it cannot be reviewed yet.')
+  }
   const enrolled = await Enrollment.exists({ userId: user._id, courseId: course._id })
   if (!enrolled) {
     throw new ApiError(403, 'Enroll in this course before writing a review.')
@@ -110,8 +118,12 @@ export const listFeaturedReviews: RequestHandler = async (req, res) => {
       { _id: { $in: [...new Set(candidates.map((r) => r.userId.toString()))] } },
       { name: 1, avatar: 1, email: 1 },
     ).lean(),
+    // Featured reviews only ever point at published courses.
     Course.find(
-      { _id: { $in: [...new Set(candidates.map((r) => r.courseId.toString()))] } },
+      {
+        _id: { $in: [...new Set(candidates.map((r) => r.courseId.toString()))] },
+        status: 'published',
+      },
       { title: 1, slug: 1 },
     ).lean(),
   ])

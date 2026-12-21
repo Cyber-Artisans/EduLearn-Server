@@ -65,12 +65,12 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/api/courses` | Public | List courses |
-| GET | `/api/courses/mine` | Instructor | Courses owned by the current instructor |
+| GET | `/api/courses` | Public | List published courses (search/filter/sort/paginate) |
+| GET | `/api/courses/mine` | Instructor | Own courses, drafts included, each with its `status` |
 | GET | `/api/courses/:idOrSlug` | Public (more detail when logged in) | Course detail |
 | GET | `/api/courses/:idOrSlug/modules` | Public (more detail when logged in) | Course modules and lessons |
-| POST | `/api/courses` | Instructor | Create a course |
-| PATCH | `/api/courses/:id` | Instructor / admin | Update a course |
+| POST | `/api/courses` | Instructor | Create a course — always starts as a **draft** |
+| PATCH | `/api/courses/:id` | Instructor / admin | Update a course; send `{ "status": "published" }` to publish (requires at least one lesson, else 400) or `{ "status": "draft" }` to unpublish |
 | DELETE | `/api/courses/:id` | Instructor / admin | Delete a course |
 | PUT | `/api/courses/:id/modules` | Instructor / admin | Save the module/lesson structure |
 | GET | `/api/courses/:idOrSlug/reviews` | Public | Course reviews plus `{ average, count }` summary |
@@ -81,6 +81,22 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 | GET | `/api/courses/:courseId/modules/:moduleId/quiz` | Instructor / admin | Quiz for editing |
 | PUT | `/api/courses/:courseId/modules/:moduleId/quiz` | Instructor / admin | Create or update a module quiz |
 | DELETE | `/api/courses/:courseId/modules/:moduleId/quiz` | Instructor / admin | Delete a module quiz |
+
+#### Drafts and publishing
+
+Every course has a `status` of `draft` or `published`. New instructor courses
+always start as drafts, so nothing reaches the public catalog until the
+instructor explicitly publishes it (`PATCH /api/courses/:id` with
+`{ "status": "published" }`, which requires at least one lesson). Public
+surfaces only ever show published courses: the catalog, course detail and
+modules (drafts return 404, except to the owner previewing and to students who
+already enrolled), category counts, `/api/stats`, featured reviews, wishlist
+adds, enrollment, and review posting. Unpublishing (`{ "status": "draft" }`)
+hides a course from the public again but does not revoke existing enrollments —
+enrolled students keep player and quiz access. Removing every lesson from a
+published course automatically returns it to draft. Seeded and pre-existing
+courses are published (a missing `status` on an old document is repaired to
+`published` on startup).
 
 ### Enrollments — `/api/enrollments`
 
@@ -117,8 +133,8 @@ All quiz routes require authentication.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses, deduplicated by text and reviewer name (limit clamped to 1–12) |
-| GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, lessons available, reviews |
+| GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across published courses, deduplicated by text and reviewer name (limit clamped to 1–12) |
+| GET | `/api/stats` | Public | Platform totals: students, instructors, published courses, categories, enrollments, lessons completed, lessons available (published courses only), reviews |
 | GET | `/api/content` | Public | Site content: `team` members and `faqs` (seeded automatically on startup) |
 
 ## Local setup

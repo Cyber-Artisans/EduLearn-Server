@@ -50,12 +50,26 @@ async function findByIdOrSlug(idOrSlug: string): Promise<CourseDoc> {
   return course
 }
 
-/** Drafts are visible only to the course's owner (and admins); everyone else gets a 404. */
-function assertVisible(req: Request, course: CourseDoc): void {
-  if (course.status !== 'published' && !isCourseOwner(req.user, course)) {
-    throw new ApiError(404, 'Course not found.')
+/**
+ * Drafts (including unpublished courses) are visible only to the course's
+ * owner/admins and to students who enrolled while it was published —
+ * unpublishing hides a course from the public but never revokes an existing
+ * enrollment. Everyone else gets a 404, so drafts don't leak their existence.
+ */
+async function assertVisible(req: Request, course: CourseDoc): Promise<void> {
+  if (course.status === 'published' || isCourseOwner(req.user, course)) return
+  if (req.user) {
+    const enrolled = await Enrollment.exists({
+      userId: req.user._id,
+      courseId: course._id,
+    })
+    if (enrolled) return
   }
+  throw new ApiError(404, 'Course not found.')
 }
+
+const PUBLISH_NEEDS_LESSON =
+  'Add at least one lesson before publishing this course.'
 
 async function findManageableCourse(req: Request): Promise<CourseDoc> {
   const id = String(req.params.id)
@@ -127,7 +141,7 @@ export const listMyCourses: RequestHandler = async (req, res) => {
 
 export const getCourse: RequestHandler = async (req, res) => {
   const course = await findByIdOrSlug(String(req.params.idOrSlug))
-  assertVisible(req, course)
+  await assertVisible(req, course)
   res.json({ success: true, data: { course: toPublicCourse(course) } })
 }
 
@@ -157,7 +171,9 @@ export const createCourse: RequestHandler = async (req, res) => {
     tags: input.tags,
     requirements: input.requirements,
     outcomes: input.outcomes,
-    status: input.status,
+    // Always a draft: a new course has no lessons yet, so it cannot be
+    // published until the instructor adds content and publishes it.
+    status: 'draft',
   })
 
   res.status(201).json({ success: true, data: { course: toPublicCourse(course) } })
@@ -182,7 +198,20 @@ export const updateCourse: RequestHandler = async (req, res) => {
   if (patch.tags !== undefined) course.tags = patch.tags
   if (patch.requirements !== undefined) course.requirements = patch.requirements
   if (patch.outcomes !== undefined) course.outcomes = patch.outcomes
-  if (patch.status !== undefined) course.status = patch.status
+  if (patch.status !== undefined && patch.status !== course.status) {
+    if (patch.status === 'published') {
+      // A course needs actual content before it can go public.
+      const modules = await Module.find({ courseId: course._id }).select('lessons')
+      const lessonCount = modules.reduce((sum, m) => sum + m.lessons.length, 0)
+      if (lessonCount === 0) {
+        throw new ApiError(400, PUBLISH_NEEDS_LESSON, {
+          status: [PUBLISH_NEEDS_LESSON],
+        })
+      }
+    }
+    // Unpublishing is always allowed; enrolled students keep their access.
+    course.status = patch.status
+  }
 
   if (patch.isFree !== undefined) course.isFree = patch.isFree
   if (patch.price !== undefined) course.price = patch.price
@@ -214,7 +243,7 @@ export const deleteCourse: RequestHandler = async (req, res) => {
 
 export const getCourseModules: RequestHandler = async (req, res) => {
   const course = await findByIdOrSlug(String(req.params.idOrSlug))
-  assertVisible(req, course)
+  await assertVisible(req, course)
 
   const modules = await Module.find({ courseId: course._id }).sort({ order: 1 })
   const enrolled = req.user
@@ -307,6 +336,13 @@ export const saveCourseModules: RequestHandler = async (req, res) => {
   )
 
   await recalcCourseTotals(course._id)
+
+  // A published course with no lessons left goes back to draft rather than
+  // staying public as an empty shell.
+  const remainingLessons = incoming.reduce((sum, m) => sum + m.lessons.length, 0)
+  if (course.status === 'published' && remainingLessons === 0) {
+    await Course.updateOne({ _id: course._id }, { status: 'draft' })
+  }
 
   const [fresh, saved] = await Promise.all([
     Course.findById(course._id),

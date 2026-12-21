@@ -32,7 +32,7 @@ courseRouter.get('/mine', authenticate, requireRole('instructor'), listMyCourses
 
 courseRouter.get('/:idOrSlug', optionalAuthenticate, getCourse)
 courseRouter.get('/:idOrSlug/modules', optionalAuthenticate, getCourseModules)
-courseRouter.get('/:idOrSlug/reviews', listCourseReviews)
+courseRouter.get('/:idOrSlug/reviews', optionalAuthenticate, listCourseReviews)
 courseRouter.post('/:idOrSlug/reviews', authenticate, upsertCourseReview)
 
 // Instructor tools

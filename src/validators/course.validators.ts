@@ -38,7 +38,9 @@ export const createCourseSchema = z
     tags: tags.default([]),
     requirements: bulletList.default([]),
     outcomes: bulletList.default([]),
-    status: status.default('published'),
+    // New courses always start as drafts (enforced in the controller too);
+    // publishing is a separate, validated step once lessons exist.
+    status: status.default('draft'),
   })
   .refine((d) => d.isFree || d.price > 0, {
     path: ['price'],

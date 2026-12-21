@@ -25,8 +25,18 @@ export const getStats: RequestHandler = async (_req, res) => {
           },
         },
       ]),
-      // Total lessons across all course curricula (derived, not a counter).
+      // Total lessons across published courses only (derived, not a
+      // counter) — draft lessons are not "available" to anyone yet.
       Module.aggregate<{ total: number }>([
+        {
+          $lookup: {
+            from: 'courses',
+            localField: 'courseId',
+            foreignField: '_id',
+            as: 'course',
+          },
+        },
+        { $match: { 'course.status': 'published' } },
         { $group: { _id: null, total: { $sum: { $size: { $ifNull: ['$lessons', []] } } } } },
       ]),
       Review.countDocuments(),
