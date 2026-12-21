@@ -36,7 +36,9 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 | POST | `/api/auth/register` | Public, rate-limited | Create an account |
 | POST | `/api/auth/login` | Public, rate-limited | Log in and receive a JWT |
 | GET | `/api/auth/me` | Authenticated | Current user profile |
-| PATCH | `/api/auth/password` | Authenticated | Change password |
+| PATCH | `/api/auth/password` | Authenticated | Change password (returns a fresh token; other sessions are signed out) |
+| POST | `/api/auth/forgot-password` | Public, rate-limited | Request a password-reset email (always returns the same generic message) |
+| POST | `/api/auth/reset-password` | Public, rate-limited | Reset password with the emailed token (single-use, 1-hour expiry; signs out all sessions) |
 
 ### Users — `/api/users`
 
@@ -187,8 +189,24 @@ Copy `.env.example` to `.env` and set your own values. Never commit a real `.env
 | `CLOUDINARY_CLOUD_NAME` | Optional | Cloudinary cloud name for lesson video uploads |
 | `CLOUDINARY_API_KEY` | Optional | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Optional | Cloudinary API secret |
+| `SMTP_HOST` | Optional | SMTP server for password-reset emails, e.g. `smtp.resend.com` |
+| `SMTP_PORT` | Optional (default `587`) | SMTP port (`465` for implicit TLS, `587` for STARTTLS) |
+| `SMTP_SECURE` | Optional | `true` for implicit TLS (port 465); defaults to true only on port 465 |
+| `SMTP_USER` | Optional | SMTP username (provider-specific, see below) |
+| `SMTP_PASS` | Optional | SMTP password / API key / app password |
+| `EMAIL_FROM` | Optional | Sender for reset emails, e.g. `EduLearn <no-reply@yourdomain.com>` |
 
-Without the three `CLOUDINARY_*` variables the API works normally, but lesson video uploads are switched off. The server validates its environment on startup and exits with a clear error if a required variable is missing or invalid.
+Without the three `CLOUDINARY_*` variables the API works normally, but lesson video uploads are switched off.
+
+**Password-reset emails** need `SMTP_HOST` + `EMAIL_FROM` (plus `SMTP_USER`/`SMTP_PASS` for most providers). Until they are set, `POST /api/auth/forgot-password` still accepts requests and returns its generic message, but no email is sent and the server logs a warning. Provider examples (set these in Render → Environment for production):
+
+| Provider | `SMTP_HOST` | `SMTP_PORT` | `SMTP_SECURE` | `SMTP_USER` | `SMTP_PASS` |
+| --- | --- | --- | --- | --- | --- |
+| Resend | `smtp.resend.com` | `465` | `true` | `resend` | your Resend API key |
+| Brevo | `smtp-relay.brevo.com` | `587` | `false` | your Brevo login email | your Brevo SMTP key |
+| Gmail | `smtp.gmail.com` | `465` | `true` | your Gmail address | a 16-character Gmail app password |
+
+`EMAIL_FROM` must be an address the provider lets you send from (a verified domain for Resend/Brevo; your own address for Gmail). Reset links point at `${CLIENT_URL}/reset-password?token=…`, expire after 1 hour, work once, and resetting signs out all existing sessions. The server validates its environment on startup and exits with a clear error if a required variable is missing or invalid.
 
 ### Scripts
 

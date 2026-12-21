@@ -14,6 +14,11 @@ export interface IUser {
   instructorId?: Types.ObjectId
   /** Courses the student saved for later (see wishlist endpoints). */
   wishlistCourseIds: Types.ObjectId[]
+  /** SHA-256 hash of the current password-reset token (never the raw token). */
+  passwordResetTokenHash?: string
+  passwordResetExpiresAt?: Date
+  /** Bumped on password reset/change so previously issued JWTs stop working. */
+  tokenVersion: number
   createdAt: Date
   updatedAt: Date
 }
@@ -35,6 +40,10 @@ const userSchema = new Schema<IUser>(
     bio: { type: String, default: '', maxlength: 500 },
     instructorId: { type: Schema.Types.ObjectId, ref: 'Instructor' },
     wishlistCourseIds: { type: [Schema.Types.ObjectId], ref: 'Course', default: [] },
+    // Reset-token fields are never returned unless explicitly selected.
+    passwordResetTokenHash: { type: String, select: false },
+    passwordResetExpiresAt: { type: Date, select: false },
+    tokenVersion: { type: Number, default: 0 },
   },
   { timestamps: true },
 )

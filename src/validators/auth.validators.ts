@@ -31,6 +31,15 @@ export const changePasswordSchema = z
     message: 'New password must be different from the current one.',
   })
 
+export const forgotPasswordSchema = z.object({
+  email,
+})
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().min(1, 'Reset token is required.'),
+  password: newPassword,
+})
+
 export const updateProfileSchema = z.object({
   name: z.string().trim().min(2, 'Name is too short.').max(80).optional(),
   bio: z.string().trim().max(500, 'Bio must be at most 500 characters.').optional(),

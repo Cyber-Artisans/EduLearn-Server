@@ -3,6 +3,7 @@ import { connectDB, disconnectDB } from './config/db'
 import { env } from './config/env'
 import { ensureSeededContentOnStartup } from './seed/content'
 import { isVideoConfigured } from './services/cloudinary'
+import { isEmailConfigured } from './services/mailer'
 
 async function main() {
   await connectDB()
@@ -22,6 +23,11 @@ async function main() {
       isVideoConfigured()
         ? 'Video uploads: enabled (Cloudinary)'
         : 'Video uploads: OFF (add CLOUDINARY_* settings to .env to enable)',
+    )
+    console.log(
+      isEmailConfigured()
+        ? 'Password reset emails: enabled (SMTP)'
+        : 'Password reset emails: OFF (add SMTP_HOST and EMAIL_FROM to .env to enable)',
     )
   })
 

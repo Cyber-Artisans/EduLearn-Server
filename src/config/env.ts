@@ -21,6 +21,17 @@ const envSchema = z.object({
     .default('true')
     .transform((v) => v === 'true'),
   // Optional: without these the site works, but video uploads are switched off.
+  // Optional: SMTP for password-reset emails. Without SMTP_HOST + EMAIL_FROM
+  // the API still accepts reset requests but no email is sent (logged server-side).
+  SMTP_HOST: optionalText,
+  SMTP_PORT: z.coerce.number().int().positive().max(65535).optional(),
+  SMTP_SECURE: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((v) => (v === undefined ? undefined : v === 'true')),
+  SMTP_USER: optionalText,
+  SMTP_PASS: optionalText,
+  EMAIL_FROM: optionalText,
   CLOUDINARY_CLOUD_NAME: optionalText,
   CLOUDINARY_API_KEY: optionalText,
   CLOUDINARY_API_SECRET: optionalText,

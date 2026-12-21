@@ -24,3 +24,23 @@ export const verifyLimiter = rateLimit({
     message: 'Too many checks. Please try again in a few minutes.',
   },
 })
+
+/** Stricter limit for password-reset requests/resets, keyed by IP + email. */
+export const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: env.NODE_ENV === 'production' ? 5 : 100,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => {
+    const email =
+      typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : ''
+    const ip = req.ip ?? ''
+    // Group IPv6 addresses by /64 so rotating suffixes can't dodge the limit.
+    const ipKey = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip
+    return `${ipKey}:${email}`
+  },
+  message: {
+    success: false,
+    message: 'Too many password reset attempts. Please try again in a few minutes.',
+  },
+})

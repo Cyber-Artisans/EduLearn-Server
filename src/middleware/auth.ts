@@ -10,16 +10,20 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
     throw new ApiError(401, 'Authentication required.')
   }
 
-  let userId: string
+  let claims: { userId: string; tokenVersion: number }
   try {
-    userId = verifyToken(header.slice(7).trim())
+    claims = verifyToken(header.slice(7).trim())
   } catch {
     throw new ApiError(401, 'Your session has expired. Please log in again.')
   }
 
   // Load the user on every request so deleted accounts and role changes take effect immediately.
-  const user = await User.findById(userId)
+  const user = await User.findById(claims.userId)
   if (!user) throw new ApiError(401, 'This account no longer exists.')
+  // Password reset/change bumps tokenVersion, invalidating older sessions.
+  if ((user.tokenVersion ?? 0) !== claims.tokenVersion) {
+    throw new ApiError(401, 'Your session has expired. Please log in again.')
+  }
 
   req.user = user
   next()
@@ -33,8 +37,9 @@ export const optionalAuthenticate: RequestHandler = async (req, _res, next) => {
   const header = req.headers.authorization
   if (header?.startsWith('Bearer ')) {
     try {
-      const user = await User.findById(verifyToken(header.slice(7).trim()))
-      if (user) req.user = user
+      const claims = verifyToken(header.slice(7).trim())
+      const user = await User.findById(claims.userId)
+      if (user && (user.tokenVersion ?? 0) === claims.tokenVersion) req.user = user
     } catch {
       // treat as a guest
     }
