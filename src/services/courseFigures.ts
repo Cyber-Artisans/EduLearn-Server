@@ -52,5 +52,30 @@ export async function recomputeAllCourseFigures(): Promise<number> {
     }),
   )
 
+  // Review "helpful" counts are seed-era numbers: there is no helpful-voting
+  // endpoint, so nothing legitimately increments them. A count larger than
+  // the course's enrollment is impossible for enrolled-student votes, so
+  // clamp to that bound on every boot to repair inflated seeded values.
+  const inflated = await Review.find(
+    { helpfulCount: { $gt: 0 } },
+    { _id: 1, courseId: 1, helpfulCount: 1 },
+  ).lean()
+  const clamps = inflated
+    .map((review) => ({
+      review,
+      cap: studentsByCourse.get(review.courseId.toString()) ?? 0,
+    }))
+    .filter(({ review, cap }) => review.helpfulCount > cap)
+  if (clamps.length > 0) {
+    await Review.bulkWrite(
+      clamps.map(({ review, cap }) => ({
+        updateOne: {
+          filter: { _id: review._id },
+          update: { $set: { helpfulCount: cap } },
+        },
+      })),
+    )
+  }
+
   return courses.length
 }

@@ -3,13 +3,14 @@ import { Category } from '../models/Category'
 import { Course } from '../models/Course'
 import { Enrollment } from '../models/Enrollment'
 import { Instructor } from '../models/Instructor'
+import { Module } from '../models/Module'
 import { Review } from '../models/Review'
 import { SiteContent, type FaqItem, type TeamMemberItem } from '../models/SiteContent'
 import { User } from '../models/User'
 
 /** GET /api/stats — public platform totals for the homepage. */
 export const getStats: RequestHandler = async (_req, res) => {
-  const [students, instructors, courses, categories, enrollments, lessons, reviews] =
+  const [students, instructors, courses, categories, enrollments, lessons, lessonsAvailable, reviews] =
     await Promise.all([
       User.countDocuments({ role: 'student' }),
       Instructor.countDocuments(),
@@ -24,6 +25,10 @@ export const getStats: RequestHandler = async (_req, res) => {
           },
         },
       ]),
+      // Total lessons across all course curricula (derived, not a counter).
+      Module.aggregate<{ total: number }>([
+        { $group: { _id: null, total: { $sum: { $size: { $ifNull: ['$lessons', []] } } } } },
+      ]),
       Review.countDocuments(),
     ])
 
@@ -37,6 +42,7 @@ export const getStats: RequestHandler = async (_req, res) => {
         categories,
         enrollments,
         lessonsCompleted: lessons[0]?.total ?? 0,
+        lessonsAvailable: lessonsAvailable[0]?.total ?? 0,
         reviews,
       },
     },

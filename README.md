@@ -118,7 +118,7 @@ All quiz routes require authentication.
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses (limit clamped to 1–12) |
-| GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, reviews |
+| GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, lessons available, reviews |
 | GET | `/api/content` | Public | Site content: `team` members and `faqs` (seeded automatically on startup) |
 
 ## Local setup

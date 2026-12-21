@@ -338,7 +338,8 @@ async function seedReviews() {
             rating,
             title: template.title,
             body: template.body,
-            helpfulCount: template.helpfulCount + ((courseIndex * 7 + j * 5) % 17),
+            // Small counts (0-3) that fit a handful of enrolled students.
+            helpfulCount: (template.helpfulCount + courseIndex + j) % 4,
             createdAt,
             updatedAt: createdAt,
           },
