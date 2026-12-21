@@ -1,0 +1,24 @@
+# Render Blueprint for the EduLearn API.
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repository.
+# MONGODB_URI is prompted for during setup (use a MongoDB Atlas connection string).
+services:
+  - type: web
+    name: edulearn-server
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://edu-learn-virid.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN_DAYS
+        value: "7"
+      - key: MONGODB_URI
+        sync: false
