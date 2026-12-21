@@ -1,17 +1,25 @@
+import { randomBytes } from 'node:crypto'
+import bcrypt from 'bcryptjs'
 import type { Types } from 'mongoose'
 import { connectDB, disconnectDB } from '../config/db'
-import { env } from '../config/env'
 import { Category } from '../models/Category'
 import { Course } from '../models/Course'
+import { Enrollment } from '../models/Enrollment'
 import { Instructor } from '../models/Instructor'
 import { Module } from '../models/Module'
 import { Quiz } from '../models/Quiz'
+import { Review } from '../models/Review'
+import { SiteContent } from '../models/SiteContent'
 import { User } from '../models/User'
 import { recalcCourseTotals } from '../services/curriculum'
+import { recomputeCourseRating } from '../services/reviews'
 import categoriesJson from './data/categories.json'
 import coursesJson from './data/courses.json'
+import faqsJson from './data/faqs.json'
 import instructorsJson from './data/instructors.json'
 import quizzesJson from './data/quizzes.json'
+import reviewsJson from './data/reviews.json'
+import teamJson from './data/team.json'
 
 // Seed data copied from the frontend's mock files (src/data/*).
 interface SeedCategory {
@@ -61,11 +69,28 @@ interface SeedCourse {
   createdAt: string
 }
 
+interface SeedReviewer {
+  name: string
+  avatar: string
+}
+interface SeedReviewTemplate {
+  rating: number
+  title: string
+  body: string
+  createdAt: string
+  helpfulCount: number
+}
+
 const categories = categoriesJson as unknown as SeedCategory[]
 const instructors = instructorsJson as unknown as SeedInstructor[]
 const courses = coursesJson as unknown as SeedCourse[]
 // course seed id -> module order -> quiz
 const quizzes = quizzesJson as unknown as Record<string, Record<string, SeedQuiz>>
+const team = teamJson as unknown as Record<string, unknown>[]
+const faqs = faqsJson as unknown as Record<string, unknown>[]
+const seedReviewers = (reviewsJson as unknown as { reviewers: SeedReviewer[] }).reviewers
+const seedReviewTemplates = (reviewsJson as unknown as { templates: SeedReviewTemplate[] })
+  .templates
 
 // The demo instructor account becomes Sarah Chen, so logging in shows her courses.
 const USER_EMAIL_BY_SEED_INSTRUCTOR: Record<string, string> = {
@@ -128,7 +153,7 @@ async function seedCategories() {
   for (const [index, c] of categories.entries()) {
     await Category.updateOne(
       { _id: c.id },
-      { $set: { name: c.name, icon: c.icon, color: c.color, order: index } },
+      { $setOnInsert: { name: c.name, icon: c.icon, color: c.color, order: index } },
       { upsert: true },
     )
   }
@@ -157,10 +182,7 @@ async function seedInstructors(): Promise<Map<string, Types.ObjectId>> {
       socials: seed.socials ?? [],
     }
 
-    if (profile) {
-      profile.set(fields)
-      await profile.save()
-    } else {
+    if (!profile) {
       profile = await Instructor.create({ ...fields, ...(user && { userId: user._id }) })
     }
 
@@ -247,16 +269,110 @@ async function seedCourses(instructorIdBySeedId: Map<string, Types.ObjectId>) {
   console.log(`Quizzes created: ${quizzesCreated}`)
 }
 
-async function main() {
-  if (env.NODE_ENV === 'production') {
-    console.error('Refusing to load demo content in production.')
-    process.exit(1)
+async function seedSiteContent() {
+  for (const [key, items] of [
+    ['team', team],
+    ['faqs', faqs],
+  ] as const) {
+    const result = await SiteContent.updateOne(
+      { key },
+      { $setOnInsert: { key, items } },
+      { upsert: true },
+    )
+    console.log(`Site content "${key}": ${result.upsertedCount ? 'created' : 'already existed'}`)
+  }
+}
+
+/**
+ * Seed reviews (adapted from the frontend's old mock reviews) plus reviewer
+ * accounts and their enrollments. Insert-only: re-running creates nothing new.
+ * Reviewer passwords are hashes of random values nobody knows, so these
+ * accounts cannot be logged into - safe to create in production.
+ */
+async function seedReviews() {
+  const reviewerIds: Types.ObjectId[] = []
+  for (const [index, seed] of seedReviewers.entries()) {
+    const email = `reviewer${index + 1}@edulearn.dev`
+    let user = await User.findOne({ email })
+    if (!user) {
+      user = await User.create({
+        name: seed.name,
+        email,
+        avatar: seed.avatar,
+        role: 'student',
+        password: await bcrypt.hash(randomBytes(32).toString('hex'), 12),
+      })
+    }
+    reviewerIds.push(user._id)
   }
 
+  let reviewsCreated = 0
+  let enrollmentsCreated = 0
+
+  for (const [courseIndex, seedCourse] of courses.entries()) {
+    const course = await Course.findOne({ slug: seedCourse.slug })
+    if (!course) continue
+
+    // 4-6 reviews per course, rotating reviewers/templates so courses differ.
+    const reviewCount = 4 + (courseIndex % 3)
+    for (let j = 0; j < reviewCount; j++) {
+      const userId = reviewerIds[(courseIndex + j) % reviewerIds.length]
+      const template = seedReviewTemplates[(courseIndex * 2 + j) % seedReviewTemplates.length]
+      // Occasionally knock a star off so averages vary between courses.
+      const rating =
+        (courseIndex + j) % 5 === 4 ? Math.max(3, template.rating - 1) : template.rating
+      const createdAt = new Date(
+        Date.parse(template.createdAt) + courseIndex * 24 * 60 * 60 * 1000,
+      )
+
+      const review = await Review.updateOne(
+        { courseId: course._id, userId },
+        {
+          $setOnInsert: {
+            courseId: course._id,
+            userId,
+            rating,
+            title: template.title,
+            body: template.body,
+            helpfulCount: template.helpfulCount + ((courseIndex * 7 + j * 5) % 17),
+            createdAt,
+            updatedAt: createdAt,
+          },
+        },
+        // timestamps:false so mongoose does not replace the template dates.
+        { upsert: true, timestamps: false },
+      )
+      reviewsCreated += review.upsertedCount
+
+      const enrollment = await Enrollment.updateOne(
+        { userId, courseId: course._id },
+        { $setOnInsert: { userId, courseId: course._id, completedLessonIds: [] } },
+        { upsert: true },
+      )
+      enrollmentsCreated += enrollment.upsertedCount
+    }
+
+    // Course rating/ratingCount always reflect the actual Review documents.
+    await recomputeCourseRating(course._id)
+  }
+
+  console.log(`Reviews: ${reviewsCreated} created`)
+  console.log(`Reviewer enrollments: ${enrollmentsCreated} created`)
+}
+
+/**
+ * Safe to run against production: every step inserts only what is missing and
+ * never overwrites existing categories, instructors, courses, reviews or site
+ * content (course rating/ratingCount are recomputed from reviews, by design).
+ * Unlike seed:users, it creates no account with a known password.
+ */
+async function main() {
   await connectDB()
   await seedCategories()
   const instructorIds = await seedInstructors()
   await seedCourses(instructorIds)
+  await seedSiteContent()
+  await seedReviews()
   await disconnectDB()
 }
 

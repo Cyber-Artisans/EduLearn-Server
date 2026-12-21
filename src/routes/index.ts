@@ -7,6 +7,8 @@ import { courseRouter } from './course.routes'
 import { enrollmentRouter } from './enrollment.routes'
 import { instructorRouter } from './instructor.routes'
 import { quizRouter } from './quiz.routes'
+import { reviewRouter } from './review.routes'
+import { getSiteContent, getStats } from '../controllers/site.controller'
 import { usersRouter } from './users.routes'
 
 export const apiRouter = Router()
@@ -29,4 +31,7 @@ apiRouter.use('/courses', courseRouter)
 apiRouter.use('/enrollments', enrollmentRouter)
 apiRouter.use('/quizzes', quizRouter)
 apiRouter.use('/certificates', certificateRouter)
+apiRouter.use('/reviews', reviewRouter)
+apiRouter.get('/stats', getStats)
+apiRouter.get('/content', getSiteContent)
 

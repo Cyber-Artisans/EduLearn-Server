@@ -19,6 +19,7 @@ import {
   getQuizForEditing,
   saveQuiz,
 } from '../controllers/quizAuthoring.controller'
+import { listCourseReviews, upsertCourseReview } from '../controllers/review.controller'
 import { authenticate, optionalAuthenticate, requireRole } from '../middleware/auth'
 
 export const courseRouter = Router()
@@ -31,6 +32,8 @@ courseRouter.get('/mine', authenticate, requireRole('instructor'), listMyCourses
 
 courseRouter.get('/:idOrSlug', optionalAuthenticate, getCourse)
 courseRouter.get('/:idOrSlug/modules', optionalAuthenticate, getCourseModules)
+courseRouter.get('/:idOrSlug/reviews', listCourseReviews)
+courseRouter.post('/:idOrSlug/reviews', authenticate, upsertCourseReview)
 
 // Instructor tools
 courseRouter.post('/', authenticate, requireRole('instructor'), createCourse)

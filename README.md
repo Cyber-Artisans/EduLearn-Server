@@ -43,6 +43,10 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | PATCH | `/api/users/me` | Authenticated | Update own profile |
+| GET | `/api/users/me/wishlist` | Authenticated | Saved courses (`courseIds` + `courses`) |
+| PUT | `/api/users/me/wishlist/:courseId` | Authenticated | Add a course to the wishlist |
+| DELETE | `/api/users/me/wishlist/:courseId` | Authenticated | Remove a course from the wishlist |
+| POST | `/api/users/me/wishlist/sync` | Authenticated | Merge locally saved course ids into the wishlist |
 
 ### Categories — `/api/categories`
 
@@ -69,6 +73,8 @@ All routes are mounted under `/api`. Authenticated routes expect an `Authorizati
 | PATCH | `/api/courses/:id` | Instructor / admin | Update a course |
 | DELETE | `/api/courses/:id` | Instructor / admin | Delete a course |
 | PUT | `/api/courses/:id/modules` | Instructor / admin | Save the module/lesson structure |
+| GET | `/api/courses/:idOrSlug/reviews` | Public | Course reviews plus `{ average, count }` summary |
+| POST | `/api/courses/:idOrSlug/reviews` | Authenticated, enrolled | Create or update own review (recomputes course rating) |
 | POST | `/api/courses/:courseId/lessons/:lessonId/video/upload-signature` | Instructor / admin | Get a signed Cloudinary upload signature |
 | POST | `/api/courses/:courseId/lessons/:lessonId/video/confirm` | Instructor / admin | Confirm a completed video upload |
 | DELETE | `/api/courses/:courseId/lessons/:lessonId/video` | Instructor / admin | Remove a lesson video |
@@ -106,6 +112,14 @@ All quiz routes require authentication.
 | --- | --- | --- | --- |
 | GET | `/api/certificates/verify/:code` | Public, rate-limited | Verify a certificate by its code |
 | GET | `/api/certificates/me` | Authenticated | My certificates |
+
+### Reviews, stats & site content
+
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| GET | `/api/reviews/featured?limit=6` | Public | Highest-rated reviews across courses (limit clamped to 1–12) |
+| GET | `/api/stats` | Public | Platform totals: students, instructors, courses, categories, enrollments, lessons completed, reviews |
+| GET | `/api/content` | Public | Site content: `team` members and `faqs` (empty arrays until seeded) |
 
 ## Local setup
 
@@ -153,10 +167,18 @@ Without the three `CLOUDINARY_*` variables the API works normally, but lesson vi
 | `npm start` | Run the compiled server (`node dist/server.js`) |
 | `npm run typecheck` | Type-check without emitting |
 | `npm run seed:users` | Seed demo user accounts |
-| `npm run seed:content` | Seed demo catalog content (categories, instructors, courses, …) |
+| `npm run seed:content` | Seed catalog content (categories, instructors, courses, reviews, team, FAQs, …) — insert-only, production-safe |
 | `npm run seed` | Run both seeds (users, then content) |
 
-Seeding populates the database with demo data so the frontend has something to show; run it against a development database, not production data you care about.
+Seeding populates the database so the frontend has something to show. `seed:users` creates demo accounts with a known password and refuses to run in production — development only.
+
+`seed:content` is insert-only and idempotent, so it is safe to run against the production database: it adds only what is missing (categories, instructors, courses, curricula, quizzes, reviews, team, FAQs) and never overwrites existing records, except that each seeded course's `rating`/`ratingCount` are recomputed from its actual reviews. The reviewer accounts it creates (`reviewer1@edulearn.dev`, …) have random, unknown passwords and cannot be logged into. To seed production, run it locally with the production connection string in `.env`:
+
+```bash
+NODE_ENV=production npm run seed:content
+```
+
+Re-running it creates no duplicates.
 
 ## Deployment
 

@@ -12,6 +12,8 @@ export interface IUser {
   bio: string
   /** Set for instructors once their Instructor profile exists (added in a later step). */
   instructorId?: Types.ObjectId
+  /** Courses the student saved for later (see wishlist endpoints). */
+  wishlistCourseIds: Types.ObjectId[]
   createdAt: Date
   updatedAt: Date
 }
@@ -32,6 +34,7 @@ const userSchema = new Schema<IUser>(
     role: { type: String, enum: ROLES, default: 'student' },
     bio: { type: String, default: '', maxlength: 500 },
     instructorId: { type: Schema.Types.ObjectId, ref: 'Instructor' },
+    wishlistCourseIds: { type: [Schema.Types.ObjectId], ref: 'Course', default: [] },
   },
   { timestamps: true },
 )
