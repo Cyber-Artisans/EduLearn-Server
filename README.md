@@ -154,6 +154,14 @@ All quiz routes require authentication.
 | GET | `/api/stats` | Public | Platform totals: students, instructors, published courses, categories, enrollments, lessons completed, lessons available (published courses only), reviews |
 | GET | `/api/content` | Public | Site content: `team` members and `faqs` (seeded automatically on startup) |
 
+### EduLearn Assistant — `/api/assistant`
+
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| POST | `/api/assistant/chat` | Public, rate-limited | Chat with the EduLearn Assistant. Body: `{ message, history? }` (`history` items are `{ role: "user" \| "assistant", content }`). Returns `{ success: true, data: { reply, source, courses } }` where `source` is `"gemini"` or `"fallback"` and `courses` are the real published courses behind the reply. |
+
+The assistant is grounded in the real published catalog (titles, exact prices, ratings, lesson counts, `/courses/<slug>` links) plus basic site facts — it never invents courses. With `GEMINI_API_KEY` set it answers via Gemini (trying `GEMINI_MODEL` if set, then `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-flash-latest`); without a key, or if Gemini fails, a built-in fallback answers from the same catalog (keyword/category/budget/level matching and common questions), so the endpoint keeps working either way. The key stays on the server and is never sent to the browser.
+
 ## Local setup
 
 ### Prerequisites
@@ -195,6 +203,8 @@ Copy `.env.example` to `.env` and set your own values. Never commit a real `.env
 | `SMTP_USER` | Optional | SMTP username (provider-specific, see below) |
 | `SMTP_PASS` | Optional | SMTP password / API key / app password |
 | `EMAIL_FROM` | Optional | Sender for reset emails, e.g. `EduLearn <no-reply@yourdomain.com>` |
+| `GEMINI_API_KEY` | Optional | Gemini API key for the EduLearn Assistant (free at https://aistudio.google.com/apikey); without it the assistant uses its catalog fallback |
+| `GEMINI_MODEL` | Optional | Gemini model override for the assistant; defaults try `gemini-2.5-flash` first |
 
 Without the three `CLOUDINARY_*` variables the API works normally, but lesson video uploads are switched off.
 

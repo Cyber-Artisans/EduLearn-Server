@@ -32,6 +32,10 @@ const envSchema = z.object({
   SMTP_USER: optionalText,
   SMTP_PASS: optionalText,
   EMAIL_FROM: optionalText,
+  // Optional: Gemini for the EduLearn Assistant. Without it the assistant
+  // still answers from the real catalog with its built-in fallback.
+  GEMINI_API_KEY: optionalText,
+  GEMINI_MODEL: optionalText,
   CLOUDINARY_CLOUD_NAME: optionalText,
   CLOUDINARY_API_KEY: optionalText,
   CLOUDINARY_API_SECRET: optionalText,

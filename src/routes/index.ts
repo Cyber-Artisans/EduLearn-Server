@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import mongoose from 'mongoose'
+import { assistantRouter } from './assistant.routes'
 import { authRouter } from './auth.routes'
 import { categoryRouter } from './category.routes'
 import { certificateRouter } from './certificate.routes'
@@ -23,6 +24,7 @@ apiRouter.get('/health', (_req, res) => {
   })
 })
 
+apiRouter.use('/assistant', assistantRouter)
 apiRouter.use('/auth', authRouter)
 apiRouter.use('/users', usersRouter)
 apiRouter.use('/categories', categoryRouter)

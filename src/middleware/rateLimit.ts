@@ -25,6 +25,18 @@ export const verifyLimiter = rateLimit({
   },
 })
 
+/** Limits the public EduLearn Assistant chat (protects the Gemini quota). */
+export const assistantLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: env.NODE_ENV === 'production' ? 30 : 300,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many assistant messages. Please wait a few minutes and try again.',
+  },
+})
+
 /** Stricter limit for password-reset requests/resets, keyed by IP + email. */
 export const passwordResetLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
