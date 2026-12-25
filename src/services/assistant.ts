@@ -244,6 +244,8 @@ export function buildSystemPrompt(
 
 type FetchFn = typeof fetch
 
+let geminiConfigLogged = false
+
 export async function geminiReply(
   message: string,
   history: AssistantHistoryEntry[],
@@ -252,7 +254,14 @@ export async function geminiReply(
   budget: number | null,
   options: { apiKey?: string; model?: string; fetchFn?: FetchFn } = {},
 ): Promise<string | null> {
-  const apiKey = options.apiKey
+  const apiKey = options.apiKey?.trim()
+  if (!geminiConfigLogged) {
+    geminiConfigLogged = true
+    console.log(
+      'EduLearn Assistant: GEMINI_API_KEY',
+      apiKey ? 'configured' : 'not configured (using catalog fallback)',
+    )
+  }
   if (!apiKey) return null
   const fetchFn = options.fetchFn ?? fetch
   // Try the configured model first, then current stable models — older
@@ -295,7 +304,13 @@ export async function geminiReply(
         },
       )
       if (!response.ok) {
-        console.error('Gemini API error:', model, response.status)
+        const errorBody = await response.text().catch(() => '')
+        console.error(
+          'Gemini API error:',
+          model,
+          response.status,
+          errorBody.slice(0, 500),
+        )
         continue
       }
       const data = (await response.json()) as {
